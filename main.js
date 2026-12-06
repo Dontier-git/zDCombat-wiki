@@ -23,7 +23,6 @@ const PAGES = [
 (function () {
   const here = location.pathname.split("/").pop() || "index.html";
   const pageFile = here.replace(".html", "");
-  const inPages = location.pathname.includes("/pages/");
 
   const nav = document.createElement("nav");
   nav.className = "sidenav";
@@ -38,7 +37,7 @@ const PAGES = [
     }
     const a = document.createElement("a");
     a.textContent = entry.label;
-    a.href = inPages ? entry.file + ".html" : "pages/" + entry.file + ".html";
+    a.href = inPages ? entry.file + ".html" + entry.file + ".html";
     if (entry.file === pageFile) a.className = "active";
     nav.appendChild(a);
   }
