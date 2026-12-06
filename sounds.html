@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sounds - zDCombat Wiki</title>
+<meta name="description" content="The sound registry.">
+<link rel="stylesheet" href="../css/style.css">
+<script>const WIKI_VERSION = "1.0.0";</script>
+</head>
+<body>
+<main>
+<h1>Sounds</h1>
+
+<p>Every sound the plugin plays by itself is registered under <code>sounds:</code> in
+config.yml. Each entry accepts <code>SOUND_NAME</code> or
+<code>SOUND_NAME-volume-pitch</code>, and setting an entry to <code>""</code> removes that
+sound completely. Names come from the vanilla sound list
+(<code>UI_BUTTON_CLICK</code>, <code>ENTITY_PLAYER_LEVELUP</code>, ...) and a sound that does not exist on your Minecraft version is reported as a warning by the validator on reload (the sound is simply silent), while a malformed volume or pitch is an error.</p>
+
+<h2>Registry</h2>
+<table>
+<tr><th>Key</th><th>Plays when</th><th>Default</th></tr>
+<tr><td><code>combat-enter</code></td><td>A player gets tagged.</td><td><code>ENTITY_ENDERMAN_TELEPORT-1-1</code></td></tr>
+<tr><td><code>combat-exit</code></td><td>The tag expires naturally.</td><td><code>ENTITY_PLAYER_LEVELUP-1-1</code></td></tr>
+<tr><td><code>menu-click</code></td><td>Any menu item is clicked.</td><td><code>UI_BUTTON_CLICK-1-1</code></td></tr>
+<tr><td><code>menu-open</code></td><td>A menu opens.</td><td><code>""</code> (off)</td></tr>
+<tr><td><code>killreward-claim</code></td><td>A reward is claimed in the kill rewards menu.</td><td><code>ENTITY_PLAYER_LEVELUP-1-1.2</code></td></tr>
+<tr><td><code>killreward-error</code></td><td>A locked or already claimed reward is clicked.</td><td><code>ENTITY_VILLAGER_NO-1-1</code></td></tr>
+<tr><td><code>bounty-placed</code></td><td>A bounty is placed.</td><td><code>ENTITY_EXPERIENCE_ORB_PICKUP-1-1.2</code></td></tr>
+<tr><td><code>bounty-claimed</code></td><td>A bounty is claimed.</td><td><code>ENTITY_PLAYER_LEVELUP-1-1</code></td></tr>
+<tr><td><code>bounty-cleared</code></td><td>An admin clears a bounty.</td><td><code>BLOCK_NOTE_BLOCK_PLING-1-1.5</code></td></tr>
+<tr><td><code>bounty-target-warned</code></td><td>The bounty target is warned.</td><td><code>ENTITY_ENDER_DRAGON_GROWL-0.6-1.4</code></td></tr>
+<tr><td><code>protection-granted</code></td><td>Protection is granted.</td><td><code>ENTITY_PLAYER_LEVELUP-1-1</code></td></tr>
+<tr><td><code>protection-expired</code></td><td>Protection expires.</td><td><code>ENTITY_PLAYER_LEVELUP-1-1.2</code></td></tr>
+<tr><td><code>protection-broken</code></td><td>A protected player attacks.</td><td><code>ITEM_SHIELD_BLOCK-1-1</code></td></tr>
+<tr><td><code>streak-milestone</code></td><td>A streak milestone is announced.</td><td><code>UI_TOAST_CHALLENGE_COMPLETE-1-1</code></td></tr>
+<tr><td><code>effect-selected</code></td><td>An effect is selected.</td><td><code>UI_BUTTON_CLICK-1-1</code></td></tr>
+<tr><td><code>effect-locked</code></td><td>A locked effect is clicked.</td><td><code>ENTITY_VILLAGER_NO-1-1</code></td></tr>
+<tr><td><code>effect-cleared</code></td><td>An effect is cleared.</td><td><code>BLOCK_DISPENSER_FAIL-1-1</code></td></tr>
+<tr><td><code>toggle-on</code> / <code>toggle-off</code></td><td>A setting is toggled.</td><td>Click / bass</td></tr>
+<tr><td><code>blocked-item</code></td><td>A player tries to use an item blocked in blocked_items.yml.</td><td><code>ENTITY_ITEM_BREAK-0.8-0.8</code></td></tr>
+</table>
+
+<h2>Kill sounds</h2>
+<div class="callout">
+Kill effects are particle-only and carry no sound of their own. Kill sounds are a separate
+selection: every player can pick their own kill sound in the kill sounds menu
+(<code>/killsounds</code>), so a personal kill sound can differ from every entry here.
+The sound entries above are for the server config: they are the sounds the plugin itself
+plays. The 56 shipped kill sounds are listed on the
+<a href="effects.html">effects page</a>.
+</div>
+
+</main>
+<script src="../js/main.js"></script>
+</body>
+</html>

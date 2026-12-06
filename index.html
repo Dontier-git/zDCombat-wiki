@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overview - zDCombat Wiki</title>
+<meta name="description" content="What zDCombat is and what it includes.">
+<link rel="stylesheet" href="css/style.css">
+<script>const WIKI_VERSION = "1.0.0";</script>
+</head>
+<body>
+<main>
+<h1>Overview</h1>
+
+<p><strong>zDCombat</strong> is a full combat management plugin for Paper and Spigot servers.
+It takes control of everything that happens between two players fighting: the rhythm of
+hits, the time they stay tagged after a fight, what they are allowed to do while tagged,
+what happens when someone dies, quits or gets hunted, and the cosmetics around all of it.</p>
+
+<div class="callout ok">
+<strong>Version 1.0.0</strong> &mdash; built for Java 8 and newer: Paper, Spigot or a fork on Minecraft 1.16.5 through 1.21.x. The jar carries api-version 1.16 and is compiled to Java 8 bytecode (verified with bots on Paper 1.20.4 with Java 17 and on Paper 1.16.5 with Java 8), so the same file runs on every release in that range. If the plugin ever fails to enable it writes the full error to plugins/zDCombat/startup.log for support. Every system can be turned off individually and every text, sound and menu is editable without touching the code.
+</div>
+
+<div class="callout ok">
+<strong>New in this build.</strong> The <strong>Kill Rewards menu</strong> has three pages with 84 milestone rewards, the three
+states <em>locked</em>, <em>available</em> and <em>claimed</em> defined at the top of the file, a progress bar and claims saved across
+restarts. Every menu has its own <code>open_commands</code> list and can be opened only with those commands
+(no more <code>/zdct menu</code>). Decoration and items accept <code>slots: '0-8,45-53'</code> to fill many slots with one entry, all menus
+share a clean item style without bold, kill effects (140) and kill sounds (56) fill every slot, the action bar says
+<em>You are no longer in combat!</em>, protected zone crystals cannot be removed by clicking, and the validator now
+shows the exact line, column and a code excerpt of every mistake without ever overwriting a broken file.
+</div>
+
+<h2>What it includes</h2>
+<table>
+<thead><tr><th>Feature</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td>Combat modes</td><td>Spam (identical to 1.8, no sweep), Cooldown (vanilla), SemiSpam and Trigger, plus any mode you define in <code>pvp-modes</code> with its own attack speed, sweep and knockback.</td></tr>
+<tr><td>Combat tag</td><td>Configurable tag timer with an action bar of one symbol per second, a color-shifting boss bar, end-of-combat invulnerability and a logout punishment.</td></tr>
+<tr><td>Restrictions</td><td>128 independent combat flags in flags.yml that limit movement, commands, teleporting, world interaction, items and more while tagged.</td></tr>
+<tr><td>Knockback</td><td>Configurable per combat mode: strong 1.8 style knockback for spam mode, softer modern values for the rest, all editable.</td></tr>
+<tr><td>Blocked items</td><td>A full per item blacklist (blocked_items.yml): a blocked weapon cannot even hit, with title, sound and message feedback.</td></tr>
+<tr><td>Command blocking</td><td>Whitelist mode (only the whitelisted commands work in combat) or total mode (everything is blocked), with an always-allowed list.</td></tr>
+<tr><td>New player protection</td><td>Immunity for first-time joiners with its own countdown boss bar, title, message and sound on expiry.</td></tr>
+<tr><td>Kill rewards and cooldowns</td><td>a config-driven interval reward system (<code>KillRewards</code>) that pays by itself on every N kills, plus the click-to-claim Kill Rewards menu. Streaks are tracked for the <code>{streak}</code> variable (configurable emoji + color), the tops and <code>/zdct streak</code>. Same-target and global kill cooldowns, anti kill abuse and loot protection.</td></tr>
+<tr><td>Bounties</td><td>Place, track and claim bounties (real money through Vault by default) with a live bounty board menu, titles and sounds.</td></tr>
+<tr><td>Kill effects and sounds</td><td>140 particle kill effects and 56 kill sounds, selectable from their own menus, with permissions or command-granted unlocks.</td></tr>
+<tr><td>Menus</td><td>A player menu and a settings menu, each one with its own <code>open_commands</code>, with live-refreshing switches, a menu for each of the 13 flag categories, the 128 kill effects and 12 kill sounds with their own Minecraft item, custom menus with their own open commands, and dynamic tops and bounty boards.</td></tr>
+<tr><td>Death messages</td><td>Templates for PvP, every mob and every vanilla death cause with victim, killer and mob variables, an exclusive prefix in config.yml and a forced broadcast that no vanilla or other plugin message can override.</td></tr>
+<tr><td>Saved data</td><td>Claimed kill rewards, bounties and effect selections are saved in <code>data/</code> and survive restarts; combat tags, streaks and protections live in memory.</td></tr>
+<tr><td>Integrations</td><td>PlaceholderAPI expansion, Discord webhooks, WorldGuard regions, Teams/Factions/Towny friendly fire.</td></tr>
+</tbody></table>
+
+<h2>How the documentation is organized</h2>
+<p>Each section is its own page. Start with the installation if this is the first time you
+set the plugin up, or jump straight to the section you need:</p>
+<p><a href="pages/install.html">Installation</a> &mdash; Requirements, first start and file layout.</p>
+<p><a href="pages/combat.html">Combat Systems</a> &mdash; Modes, tagging, protection, rewards, streaks and bounties.</p>
+<p><a href="pages/config.html">config.yml</a> &mdash; Every option of the primary configuration, commented.</p>
+<p><a href="pages/flags.html">Flags</a> &mdash; All 128 combat flags of flags.yml, each one with its description.</p>
+<p><a href="pages/blockeditems.html">Blocked Items</a> &mdash; The blocked_items.yml PvP item blacklist.</p>
+<p><a href="pages/messages.html">Messages</a> &mdash; messages.yml, prefixes and the death message templates.</p>
+<p><a href="pages/sounds.html">Sounds</a> &mdash; The sound registry and how to change or remove every sound.</p>
+<p><a href="pages/menus.html">Menu System</a> &mdash; Menus, open commands, dynamic boards and actions.</p>
+<p><a href="pages/effects.html">Kill Effects &amp; Sounds</a> &mdash; The 140 kill effects and 56 kill sounds, and how to create more.</p>
+<p><a href="pages/commands.html">Commands</a> &mdash; Every command with its permission.</p>
+<p><a href="pages/permissions.html">Permissions</a> &mdash; Every permission node and its default.</p>
+<p><a href="pages/placeholders.html">Placeholders</a> &mdash; Every variable usable in menus, HUD and messages.</p>
+<p><a href="pages/data.html">Data & Safe Mode</a> &mdash; Stored data files and safe mode.</p>
+
+</main>
+<script src="js/main.js"></script>
+</body>
+</html>

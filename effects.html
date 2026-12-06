@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kill Effects & Sounds - zDCombat Wiki</title>
+<meta name="description" content="The kill effects, the kill sounds and how to create more.">
+<link rel="stylesheet" href="../css/style.css">
+<script>const WIKI_VERSION = "1.0.0";</script>
+</head>
+<body>
+<main>
+<h1>Kill Effects & Sounds</h1>
+
+<p>The plugin ships with <strong>140 kill effects across five full pages</strong> and
+<strong>56 kill sounds across two pages</strong> in their own picker. Kill effects are particle-only and
+play on the killer; kill sounds are their own menu and selection and play a vanilla sound
+on every PvP kill. Players open the effects from the player menu or with the commands of <code>open_commands</code> in <code>kill_effects/page_1.yml</code> (<code>/killeffects</code>, <code>/keffects</code>), and the kill sounds with the ones of <code>kill_sounds/page_1.yml</code> (<code>/killsounds</code>, <code>/ksounds</code>). The death effects of the previous version were
+removed in this version and replaced by the kill sounds.</p>
+
+<div class="callout">
+Every effect page has a <strong>back button</strong> to the player menu (or to the settings menu when picking a default) and a
+<strong>clear button</strong> that removes the player's selection, next to the page
+arrows. Selecting confirms with a message and a sound; clicking a locked effect plays the
+locked sound instead.
+</div>
+
+<h2>Icons</h2>
+<p>Every effect is shown with a plain Minecraft item picked to match its theme. An effect can use a player head
+instead with <code>material: PLAYER_HEAD</code> plus <code>head-texture</code> (a base64 texture) or
+<code>head-owner</code> (a player name). The Item columns below list the shipped items.</p>
+
+<h2>Unlocking effects</h2>
+<table>
+<tr><td>No <code>permission</code> set</td><td>Everyone can select the effect.</td></tr>
+<tr><td>With <code>permission</code></td><td>The node is registered automatically with default <code>op</code>: operators can always use it and your permissions plugin grants it to others.</td></tr>
+<tr><td>By command</td><td><code>/zdct effect give &lt;player&gt; &lt;kill|sound&gt; &lt;effect&gt;</code> unlocks it for one player (saved in <code>data/effects.yml</code>); <code>take</code> revokes it.</td></tr>
+</table>
+
+<h2>Creating your own</h2>
+<p>Add an entry under <code>effects:</code> (a group of named entries, never a list: entries written as a list are not shown and the validator reports them) in any page file of
+<code>menus/kill_effects/</code> or <code>menus/kill_sounds/</code>, or add a whole new
+page file. A kill effect declares a particle only, and a kill sound declares only its
+sound:</p>
+<pre><code>effects:
+  my_custom_effect:
+    slot: 26
+    material: NETHER_STAR
+    name: "&amp;#FFD8A8My Custom Effect"
+    description: "A star shower erupts on your kill."
+    particle: END_ROD
+    permission: "zdct.effect.mycustom"</code></pre>
+<pre><code>effects:
+  my_custom_sound:
+    slot: 25
+    material: NOTE_BLOCK
+    name: "&amp;#FFD8A8My Custom Sound"
+    description: "A level-up chime plays on your kill."
+    sound: "ENTITY_PLAYER_LEVELUP-1-1.2"
+    permission: "zdct.effect.mycustomsound"</code></pre>
+<p>Pages also define <code>title</code>, <code>rows</code>, the <code>shared-lore</code> list
+(with <code>{name_plain}</code>, <code>{description}</code>, <code>{particle}</code> for effects or <code>{sound_name}</code>
+for sounds, <code>{status}</code>), the <code>decor</code> groups (with <code>slots</code>) and the <code>navigation</code> buttons
+(<code>previous</code>, <code>next</code>, <code>back</code>, <code>clear</code>, each with its own slot, material, name and lore).
+The commands that open the menu are the <code>open_commands</code> of <code>page_1.yml</code>. Invalid particles,
+sounds or materials are reported by the validator on reload.</p>
+
+<h2>The default effect and sound</h2>
+<p><code>kill-effects.default-effect</code> (particles) and
+<code>kill-sounds.default-sound</code> (sounds) in config.yml pick which id plays
+automatically for players who never selected their own, and both default to
+<code>none</code>. The default kill effect plays its particle on every kill and the default
+kill sound is heard on every kill out of the box; picking an effect or sound in the menus
+overrides it for that player.</p>
+
+<h2>All 140 kill effects</h2>
+<table>
+<thead><tr><th>Key</th><th>Item</th><th>Name</th><th>Particle</th></tr></thead>
+<tbody>
+<tr><td><code>blazing_burst_i</code></td><td><code>BLAZE_POWDER</code></td><td>Blazing Burst I</td><td><code>FLAME</code></td></tr>
+<tr><td><code>blazing_burst_ii</code></td><td><code>BLAZE_ROD</code></td><td>Blazing Burst II</td><td><code>SOUL_FIRE_FLAME</code></td></tr>
+<tr><td><code>blazing_burst_iii</code></td><td><code>FIRE_CHARGE</code></td><td>Blazing Burst III</td><td><code>LAVA</code></td></tr>
+<tr><td><code>blazing_burst_iv</code></td><td><code>MAGMA_CREAM</code></td><td>Blazing Burst IV</td><td><code>LANDING_LAVA</code></td></tr>
+<tr><td><code>soul_rupture_i</code></td><td><code>SOUL_LANTERN</code></td><td>Soul Rupture I</td><td><code>CRIT</code></td></tr>
+<tr><td><code>soul_rupture_ii</code></td><td><code>SOUL_TORCH</code></td><td>Soul Rupture II</td><td><code>CLOUD</code></td></tr>
+<tr><td><code>soul_rupture_iii</code></td><td><code>SOUL_SAND</code></td><td>Soul Rupture III</td><td><code>SPIT</code></td></tr>
+<tr><td><code>soul_rupture_iv</code></td><td><code>SOUL_SOIL</code></td><td>Soul Rupture IV</td><td><code>END_ROD</code></td></tr>
+<tr><td><code>storm_surge_i</code></td><td><code>DRAGON_BREATH</code></td><td>Storm Surge I</td><td><code>DRAGON_BREATH</code></td></tr>
+<tr><td><code>storm_surge_ii</code></td><td><code>GLASS_BOTTLE</code></td><td>Storm Surge II</td><td><code>FLASH</code></td></tr>
+<tr><td><code>storm_surge_iii</code></td><td><code>GHAST_TEAR</code></td><td>Storm Surge III</td><td><code>HEART</code></td></tr>
+<tr><td><code>storm_surge_iv</code></td><td><code>PHANTOM_MEMBRANE</code></td><td>Storm Surge IV</td><td><code>PORTAL</code></td></tr>
+<tr><td><code>void_nova_i</code></td><td><code>ENDER_PEARL</code></td><td>Void Nova I</td><td><code>REVERSE_PORTAL</code></td></tr>
+<tr><td><code>void_nova_ii</code></td><td><code>ENDER_EYE</code></td><td>Void Nova II</td><td><code>NOTE</code></td></tr>
+<tr><td><code>void_nova_iii</code></td><td><code>END_STONE</code></td><td>Void Nova III</td><td><code>SOUL</code></td></tr>
+<tr><td><code>void_nova_iv</code></td><td><code>END_STONE_BRICKS</code></td><td>Void Nova IV</td><td><code>SQUID_INK</code></td></tr>
+<tr><td><code>arcane_flash_i</code></td><td><code>ENCHANTED_BOOK</code></td><td>Arcane Flash I</td><td><code>SWEEP_ATTACK</code></td></tr>
+<tr><td><code>arcane_flash_ii</code></td><td><code>ENCHANTING_TABLE</code></td><td>Arcane Flash II</td><td><code>DAMAGE_INDICATOR</code></td></tr>
+<tr><td><code>arcane_flash_iii</code></td><td><code>BOOK</code></td><td>Arcane Flash III</td><td><code>BUBBLE_POP</code></td></tr>
+<tr><td><code>arcane_flash_iv</code></td><td><code>WRITABLE_BOOK</code></td><td>Arcane Flash IV</td><td><code>BUBBLE_COLUMN_UP</code></td></tr>
+<tr><td><code>frozen_storm_i</code></td><td><code>ICE</code></td><td>Frozen Storm I</td><td><code>CAMPFIRE_COSY_SMOKE</code></td></tr>
+<tr><td><code>frozen_storm_ii</code></td><td><code>PACKED_ICE</code></td><td>Frozen Storm II</td><td><code>CAMPFIRE_SIGNAL_SMOKE</code></td></tr>
+<tr><td><code>frozen_storm_iii</code></td><td><code>BLUE_ICE</code></td><td>Frozen Storm III</td><td><code>COMPOSTER</code></td></tr>
+<tr><td><code>frozen_storm_iv</code></td><td><code>SNOW_BLOCK</code></td><td>Frozen Storm IV</td><td><code>DOLPHIN</code></td></tr>
+<tr><td><code>ember_crest_i</code></td><td><code>COAL</code></td><td>Ember Crest I</td><td><code>ASH</code></td></tr>
+<tr><td><code>ember_crest_ii</code></td><td><code>CHARCOAL</code></td><td>Ember Crest II</td><td><code>WHITE_ASH</code></td></tr>
+<tr><td><code>ember_crest_iii</code></td><td><code>COAL_BLOCK</code></td><td>Ember Crest III</td><td><code>CRIMSON_SPORE</code></td></tr>
+<tr><td><code>ember_crest_iv</code></td><td><code>NETHERRACK</code></td><td>Ember Crest IV</td><td><code>WARPED_SPORE</code></td></tr>
+<tr><td><code>thunder_wave_i</code></td><td><code>REDSTONE</code></td><td>Thunder Wave I</td><td><code>NAUTILUS</code></td></tr>
+<tr><td><code>thunder_wave_ii</code></td><td><code>REDSTONE_BLOCK</code></td><td>Thunder Wave II</td><td><code>SNEEZE</code></td></tr>
+<tr><td><code>thunder_wave_iii</code></td><td><code>REDSTONE_LAMP</code></td><td>Thunder Wave III</td><td><code>FALLING_LAVA</code></td></tr>
+<tr><td><code>thunder_wave_iv</code></td><td><code>REDSTONE_TORCH</code></td><td>Thunder Wave IV</td><td><code>DRIPPING_OBSIDIAN_TEAR</code></td></tr>
+<tr><td><code>phantom_pulse_i</code></td><td><code>PRISMARINE_SHARD</code></td><td>Phantom Pulse I</td><td><code>FLAME</code></td></tr>
+<tr><td><code>phantom_pulse_ii</code></td><td><code>PRISMARINE_CRYSTALS</code></td><td>Phantom Pulse II</td><td><code>SOUL_FIRE_FLAME</code></td></tr>
+<tr><td><code>phantom_pulse_iii</code></td><td><code>SEA_LANTERN</code></td><td>Phantom Pulse III</td><td><code>LAVA</code></td></tr>
+<tr><td><code>phantom_pulse_iv</code></td><td><code>HEART_OF_THE_SEA</code></td><td>Phantom Pulse IV</td><td><code>LANDING_LAVA</code></td></tr>
+<tr><td><code>astral_vortex_i</code></td><td><code>GOLD_INGOT</code></td><td>Astral Vortex I</td><td><code>CRIT</code></td></tr>
+<tr><td><code>astral_vortex_ii</code></td><td><code>GOLD_NUGGET</code></td><td>Astral Vortex II</td><td><code>CLOUD</code></td></tr>
+<tr><td><code>astral_vortex_iii</code></td><td><code>GOLD_BLOCK</code></td><td>Astral Vortex III</td><td><code>SPIT</code></td></tr>
+<tr><td><code>astral_vortex_iv</code></td><td><code>GOLDEN_APPLE</code></td><td>Astral Vortex IV</td><td><code>END_ROD</code></td></tr>
+<tr><td><code>crimson_bloom_i</code></td><td><code>DIAMOND</code></td><td>Crimson Bloom I</td><td><code>DRAGON_BREATH</code></td></tr>
+<tr><td><code>crimson_bloom_ii</code></td><td><code>DIAMOND_BLOCK</code></td><td>Crimson Bloom II</td><td><code>FLASH</code></td></tr>
+<tr><td><code>crimson_bloom_iii</code></td><td><code>DIAMOND_SWORD</code></td><td>Crimson Bloom III</td><td><code>HEART</code></td></tr>
+<tr><td><code>crimson_bloom_iv</code></td><td><code>DIAMOND_PICKAXE</code></td><td>Crimson Bloom IV</td><td><code>PORTAL</code></td></tr>
+<tr><td><code>wither_halo_i</code></td><td><code>EMERALD</code></td><td>Wither Halo I</td><td><code>REVERSE_PORTAL</code></td></tr>
+<tr><td><code>wither_halo_ii</code></td><td><code>EMERALD_BLOCK</code></td><td>Wither Halo II</td><td><code>NOTE</code></td></tr>
+<tr><td><code>wither_halo_iii</code></td><td><code>EMERALD_ORE</code></td><td>Wither Halo III</td><td><code>SOUL</code></td></tr>
+<tr><td><code>wither_halo_iv</code></td><td><code>LIME_DYE</code></td><td>Wither Halo IV</td><td><code>SQUID_INK</code></td></tr>
+<tr><td><code>dragon_shatter_i</code></td><td><code>NETHERITE_INGOT</code></td><td>Dragon Shatter I</td><td><code>SWEEP_ATTACK</code></td></tr>
+<tr><td><code>dragon_shatter_ii</code></td><td><code>NETHERITE_SCRAP</code></td><td>Dragon Shatter II</td><td><code>DAMAGE_INDICATOR</code></td></tr>
+<tr><td><code>dragon_shatter_iii</code></td><td><code>ANCIENT_DEBRIS</code></td><td>Dragon Shatter III</td><td><code>BUBBLE_POP</code></td></tr>
+<tr><td><code>dragon_shatter_iv</code></td><td><code>NETHERITE_BLOCK</code></td><td>Dragon Shatter IV</td><td><code>BUBBLE_COLUMN_UP</code></td></tr>
+<tr><td><code>sacred_ripple_i</code></td><td><code>CRIMSON_FUNGUS</code></td><td>Sacred Ripple I</td><td><code>CAMPFIRE_COSY_SMOKE</code></td></tr>
+<tr><td><code>sacred_ripple_ii</code></td><td><code>CRIMSON_ROOTS</code></td><td>Sacred Ripple II</td><td><code>CAMPFIRE_SIGNAL_SMOKE</code></td></tr>
+<tr><td><code>sacred_ripple_iii</code></td><td><code>CRIMSON_NYLIUM</code></td><td>Sacred Ripple III</td><td><code>COMPOSTER</code></td></tr>
+<tr><td><code>sacred_ripple_iv</code></td><td><code>NETHER_WART</code></td><td>Sacred Ripple IV</td><td><code>DOLPHIN</code></td></tr>
+<tr><td><code>shadow_crown_i</code></td><td><code>WARPED_FUNGUS</code></td><td>Shadow Crown I</td><td><code>ASH</code></td></tr>
+<tr><td><code>shadow_crown_ii</code></td><td><code>WARPED_ROOTS</code></td><td>Shadow Crown II</td><td><code>WHITE_ASH</code></td></tr>
+<tr><td><code>shadow_crown_iii</code></td><td><code>WARPED_NYLIUM</code></td><td>Shadow Crown III</td><td><code>CRIMSON_SPORE</code></td></tr>
+<tr><td><code>shadow_crown_iv</code></td><td><code>WARPED_WART_BLOCK</code></td><td>Shadow Crown IV</td><td><code>WARPED_SPORE</code></td></tr>
+<tr><td><code>radiant_mark_i</code></td><td><code>GLOWSTONE</code></td><td>Radiant Mark I</td><td><code>NAUTILUS</code></td></tr>
+<tr><td><code>radiant_mark_ii</code></td><td><code>GLOWSTONE_DUST</code></td><td>Radiant Mark II</td><td><code>SNEEZE</code></td></tr>
+<tr><td><code>radiant_mark_iii</code></td><td><code>LANTERN</code></td><td>Radiant Mark III</td><td><code>FALLING_LAVA</code></td></tr>
+<tr><td><code>radiant_mark_iv</code></td><td><code>END_ROD</code></td><td>Radiant Mark IV</td><td><code>DRIPPING_OBSIDIAN_TEAR</code></td></tr>
+<tr><td><code>frost_rite_i</code></td><td><code>HONEYCOMB</code></td><td>Frost Rite I</td><td><code>FLAME</code></td></tr>
+<tr><td><code>frost_rite_ii</code></td><td><code>HONEY_BLOCK</code></td><td>Frost Rite II</td><td><code>SOUL_FIRE_FLAME</code></td></tr>
+<tr><td><code>frost_rite_iii</code></td><td><code>HONEYCOMB_BLOCK</code></td><td>Frost Rite III</td><td><code>LAVA</code></td></tr>
+<tr><td><code>frost_rite_iv</code></td><td><code>BEEHIVE</code></td><td>Frost Rite IV</td><td><code>LANDING_LAVA</code></td></tr>
+<tr><td><code>inferno_sigil_i</code></td><td><code>POPPY</code></td><td>Inferno Sigil I</td><td><code>CRIT</code></td></tr>
+<tr><td><code>inferno_sigil_ii</code></td><td><code>DANDELION</code></td><td>Inferno Sigil II</td><td><code>CLOUD</code></td></tr>
+<tr><td><code>inferno_sigil_iii</code></td><td><code>BLUE_ORCHID</code></td><td>Inferno Sigil III</td><td><code>SPIT</code></td></tr>
+<tr><td><code>inferno_sigil_iv</code></td><td><code>ALLIUM</code></td><td>Inferno Sigil IV</td><td><code>END_ROD</code></td></tr>
+<tr><td><code>cosmic_fury_i</code></td><td><code>PINK_TULIP</code></td><td>Cosmic Fury I</td><td><code>DRAGON_BREATH</code></td></tr>
+<tr><td><code>cosmic_fury_ii</code></td><td><code>OXEYE_DAISY</code></td><td>Cosmic Fury II</td><td><code>FLASH</code></td></tr>
+<tr><td><code>cosmic_fury_iii</code></td><td><code>CORNFLOWER</code></td><td>Cosmic Fury III</td><td><code>HEART</code></td></tr>
+<tr><td><code>cosmic_fury_iv</code></td><td><code>LILY_OF_THE_VALLEY</code></td><td>Cosmic Fury IV</td><td><code>PORTAL</code></td></tr>
+<tr><td><code>wild_echo_i</code></td><td><code>INK_SAC</code></td><td>Wild Echo I</td><td><code>REVERSE_PORTAL</code></td></tr>
+<tr><td><code>wild_echo_ii</code></td><td><code>BLACK_DYE</code></td><td>Wild Echo II</td><td><code>NOTE</code></td></tr>
+<tr><td><code>wild_echo_iii</code></td><td><code>BLACK_WOOL</code></td><td>Wild Echo III</td><td><code>SOUL</code></td></tr>
+<tr><td><code>wild_echo_iv</code></td><td><code>BLACK_CONCRETE</code></td><td>Wild Echo IV</td><td><code>SQUID_INK</code></td></tr>
+<tr><td><code>ancient_veil_i</code></td><td><code>SPIDER_EYE</code></td><td>Ancient Veil I</td><td><code>SWEEP_ATTACK</code></td></tr>
+<tr><td><code>ancient_veil_ii</code></td><td><code>FERMENTED_SPIDER_EYE</code></td><td>Ancient Veil II</td><td><code>DAMAGE_INDICATOR</code></td></tr>
+<tr><td><code>ancient_veil_iii</code></td><td><code>POISONOUS_POTATO</code></td><td>Ancient Veil III</td><td><code>BUBBLE_POP</code></td></tr>
+<tr><td><code>ancient_veil_iv</code></td><td><code>PUFFERFISH</code></td><td>Ancient Veil IV</td><td><code>BUBBLE_COLUMN_UP</code></td></tr>
+<tr><td><code>electric_collide_i</code></td><td><code>IRON_SWORD</code></td><td>Electric Collide I</td><td><code>CAMPFIRE_COSY_SMOKE</code></td></tr>
+<tr><td><code>electric_collide_ii</code></td><td><code>IRON_AXE</code></td><td>Electric Collide II</td><td><code>CAMPFIRE_SIGNAL_SMOKE</code></td></tr>
+<tr><td><code>electric_collide_iii</code></td><td><code>BOW</code></td><td>Electric Collide III</td><td><code>COMPOSTER</code></td></tr>
+<tr><td><code>electric_collide_iv</code></td><td><code>CROSSBOW</code></td><td>Electric Collide IV</td><td><code>DOLPHIN</code></td></tr>
+<tr><td><code>golden_cascade_i</code></td><td><code>CHAINMAIL_HELMET</code></td><td>Golden Cascade I</td><td><code>ASH</code></td></tr>
+<tr><td><code>golden_cascade_ii</code></td><td><code>CHAINMAIL_CHESTPLATE</code></td><td>Golden Cascade II</td><td><code>WHITE_ASH</code></td></tr>
+<tr><td><code>golden_cascade_iii</code></td><td><code>IRON_CHESTPLATE</code></td><td>Golden Cascade III</td><td><code>CRIMSON_SPORE</code></td></tr>
+<tr><td><code>golden_cascade_iv</code></td><td><code>IRON_BOOTS</code></td><td>Golden Cascade IV</td><td><code>WARPED_SPORE</code></td></tr>
+<tr><td><code>ender_aura_i</code></td><td><code>PISTON</code></td><td>Ender Aura I</td><td><code>NAUTILUS</code></td></tr>
+<tr><td><code>ender_aura_ii</code></td><td><code>STICKY_PISTON</code></td><td>Ender Aura II</td><td><code>SNEEZE</code></td></tr>
+<tr><td><code>ender_aura_iii</code></td><td><code>DISPENSER</code></td><td>Ender Aura III</td><td><code>FALLING_LAVA</code></td></tr>
+<tr><td><code>ender_aura_iv</code></td><td><code>DROPPER</code></td><td>Ender Aura IV</td><td><code>DRIPPING_OBSIDIAN_TEAR</code></td></tr>
+<tr><td><code>toxic_glyph_i</code></td><td><code>COMPASS</code></td><td>Toxic Glyph I</td><td><code>FLAME</code></td></tr>
+<tr><td><code>toxic_glyph_ii</code></td><td><code>CLOCK</code></td><td>Toxic Glyph II</td><td><code>SOUL_FIRE_FLAME</code></td></tr>
+<tr><td><code>toxic_glyph_iii</code></td><td><code>MAP</code></td><td>Toxic Glyph III</td><td><code>LAVA</code></td></tr>
+<tr><td><code>toxic_glyph_iv</code></td><td><code>SADDLE</code></td><td>Toxic Glyph IV</td><td><code>LANDING_LAVA</code></td></tr>
+<tr><td><code>velvet_flare_i</code></td><td><code>APPLE</code></td><td>Velvet Flare I</td><td><code>CRIT</code></td></tr>
+<tr><td><code>velvet_flare_ii</code></td><td><code>BREAD</code></td><td>Velvet Flare II</td><td><code>CLOUD</code></td></tr>
+<tr><td><code>velvet_flare_iii</code></td><td><code>COOKED_BEEF</code></td><td>Velvet Flare III</td><td><code>SPIT</code></td></tr>
+<tr><td><code>velvet_flare_iv</code></td><td><code>COOKED_PORKCHOP</code></td><td>Velvet Flare IV</td><td><code>END_ROD</code></td></tr>
+<tr><td><code>iron_tide_i</code></td><td><code>QUARTZ</code></td><td>Iron Tide I</td><td><code>DRAGON_BREATH</code></td></tr>
+<tr><td><code>iron_tide_ii</code></td><td><code>QUARTZ_BLOCK</code></td><td>Iron Tide II</td><td><code>FLASH</code></td></tr>
+<tr><td><code>iron_tide_iii</code></td><td><code>LAPIS_LAZULI</code></td><td>Iron Tide III</td><td><code>HEART</code></td></tr>
+<tr><td><code>iron_tide_iv</code></td><td><code>LAPIS_BLOCK</code></td><td>Iron Tide IV</td><td><code>PORTAL</code></td></tr>
+<tr><td><code>lunar_wisp_i</code></td><td><code>COD</code></td><td>Lunar Wisp I</td><td><code>REVERSE_PORTAL</code></td></tr>
+<tr><td><code>lunar_wisp_ii</code></td><td><code>SALMON</code></td><td>Lunar Wisp II</td><td><code>NOTE</code></td></tr>
+<tr><td><code>lunar_wisp_iii</code></td><td><code>TROPICAL_FISH</code></td><td>Lunar Wisp III</td><td><code>SOUL</code></td></tr>
+<tr><td><code>lunar_wisp_iv</code></td><td><code>KELP</code></td><td>Lunar Wisp IV</td><td><code>SQUID_INK</code></td></tr>
+<tr><td><code>solar_prism_i</code></td><td><code>BUBBLE_CORAL</code></td><td>Solar Prism I</td><td><code>SWEEP_ATTACK</code></td></tr>
+<tr><td><code>solar_prism_ii</code></td><td><code>FIRE_CORAL</code></td><td>Solar Prism II</td><td><code>DAMAGE_INDICATOR</code></td></tr>
+<tr><td><code>solar_prism_iii</code></td><td><code>HORN_CORAL</code></td><td>Solar Prism III</td><td><code>BUBBLE_POP</code></td></tr>
+<tr><td><code>solar_prism_iv</code></td><td><code>SEAGRASS</code></td><td>Solar Prism IV</td><td><code>BUBBLE_COLUMN_UP</code></td></tr>
+<tr><td><code>spectral_seal_i</code></td><td><code>MAGENTA_DYE</code></td><td>Spectral Seal I</td><td><code>CAMPFIRE_COSY_SMOKE</code></td></tr>
+<tr><td><code>spectral_seal_ii</code></td><td><code>PURPLE_DYE</code></td><td>Spectral Seal II</td><td><code>CAMPFIRE_SIGNAL_SMOKE</code></td></tr>
+<tr><td><code>spectral_seal_iii</code></td><td><code>PINK_DYE</code></td><td>Spectral Seal III</td><td><code>COMPOSTER</code></td></tr>
+<tr><td><code>spectral_seal_iv</code></td><td><code>ORANGE_DYE</code></td><td>Spectral Seal IV</td><td><code>DOLPHIN</code></td></tr>
+<tr><td><code>titan_break_i</code></td><td><code>WHITE_STAINED_GLASS</code></td><td>Titan Break I</td><td><code>ASH</code></td></tr>
+<tr><td><code>titan_break_ii</code></td><td><code>RED_STAINED_GLASS</code></td><td>Titan Break II</td><td><code>WHITE_ASH</code></td></tr>
+<tr><td><code>titan_break_iii</code></td><td><code>ORANGE_STAINED_GLASS</code></td><td>Titan Break III</td><td><code>CRIMSON_SPORE</code></td></tr>
+<tr><td><code>titan_break_iv</code></td><td><code>YELLOW_STAINED_GLASS</code></td><td>Titan Break IV</td><td><code>WARPED_SPORE</code></td></tr>
+<tr><td><code>prism_ring_i</code></td><td><code>WHITE_CONCRETE</code></td><td>Prism Ring I</td><td><code>NAUTILUS</code></td></tr>
+<tr><td><code>prism_ring_ii</code></td><td><code>RED_CONCRETE</code></td><td>Prism Ring II</td><td><code>SNEEZE</code></td></tr>
+<tr><td><code>prism_ring_iii</code></td><td><code>BLUE_CONCRETE</code></td><td>Prism Ring III</td><td><code>FALLING_LAVA</code></td></tr>
+<tr><td><code>prism_ring_iv</code></td><td><code>GREEN_CONCRETE</code></td><td>Prism Ring IV</td><td><code>DRIPPING_OBSIDIAN_TEAR</code></td></tr>
+<tr><td><code>storm_thread_i</code></td><td><code>REDSTONE</code></td><td>Storm Thread I</td><td><code>ELECTRIC_SPARK</code></td></tr>
+<tr><td><code>storm_thread_ii</code></td><td><code>REDSTONE_TORCH</code></td><td>Storm Thread II</td><td><code>SCRAPE</code></td></tr>
+<tr><td><code>storm_thread_iii</code></td><td><code>COMPARATOR</code></td><td>Storm Thread III</td><td><code>WAX_ON</code></td></tr>
+<tr><td><code>storm_thread_iv</code></td><td><code>REPEATER</code></td><td>Storm Thread IV</td><td><code>WAX_OFF</code></td></tr>
+<tr><td><code>frost_veil_i</code></td><td><code>SNOWBALL</code></td><td>Frost Veil I</td><td><code>SNOWFLAKE</code></td></tr>
+<tr><td><code>frost_veil_ii</code></td><td><code>ICE</code></td><td>Frost Veil II</td><td><code>GLOW</code></td></tr>
+<tr><td><code>frost_veil_iii</code></td><td><code>PACKED_ICE</code></td><td>Frost Veil III</td><td><code>GLOW_SQUID_INK</code></td></tr>
+<tr><td><code>frost_veil_iv</code></td><td><code>BLUE_ICE</code></td><td>Frost Veil IV</td><td><code>DRIPPING_HONEY</code></td></tr>
+<tr><td><code>spore_bloom_i</code></td><td><code>MYCELIUM</code></td><td>Spore Bloom I</td><td><code>SPORE_BLOSSOM_AIR</code></td></tr>
+<tr><td><code>spore_bloom_ii</code></td><td><code>BROWN_MUSHROOM</code></td><td>Spore Bloom II</td><td><code>FALLING_SPORE_BLOSSOM</code></td></tr>
+<tr><td><code>spore_bloom_iii</code></td><td><code>RED_MUSHROOM</code></td><td>Spore Bloom III</td><td><code>SCULK_SOUL</code></td></tr>
+<tr><td><code>spore_bloom_iv</code></td><td><code>CRIMSON_FUNGUS</code></td><td>Spore Bloom IV</td><td><code>SMALL_FLAME</code></td></tr>
+</tbody></table>
+
+<h2>Kill sounds</h2>
+<p>Kill sounds are a separate cosmetic: instead of particles, the killer hears a vanilla
+sound on every PvP kill. They are picked in their own menu, opened with
+the commands listed in <code>open_commands</code> of <code>kill_sounds/page_1.yml</code>, and the shipped entries live
+in <code>menus/kill_sounds/page_1.yml</code> and <code>page_2.yml</code>. A left click selects a sound and plays it, a right click only previews it. The selection of every player is saved in <code>data/effects.yml</code>, so it survives restarts. The config section <code>kill-sounds</code>
+has <code>enabled</code> and <code>default-sound</code> (<code>none</code> by default).
+Every kill also shows the killer a kill title (<code>kill-title</code> /
+<code>kill-subtitle</code>); when the victim had a bounty, the bounty kill title
+(<code>bounty-kill-title</code> / <code>bounty-kill-subtitle</code>) is shown instead.</p>
+<table>
+<thead><tr><th>Page</th><th>Key</th><th>Item</th><th>Name</th><th>Sound</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><code>level_up</code></td><td><code>EXPERIENCE_BOTTLE</code></td><td>Level Up</td><td><code>ENTITY_PLAYER_LEVELUP-1-1.2</code></td></tr>
+<tr><td>1</td><td><code>pling</code></td><td><code>NOTE_BLOCK</code></td><td>Pling</td><td><code>BLOCK_NOTE_BLOCK_PLING-1-1.5</code></td></tr>
+<tr><td>1</td><td><code>orb_pickup</code></td><td><code>GOLD_NUGGET</code></td><td>Orb Pickup</td><td><code>ENTITY_EXPERIENCE_ORB_PICKUP-1-1.5</code></td></tr>
+<tr><td>1</td><td><code>challenge_complete</code></td><td><code>NETHER_STAR</code></td><td>Challenge Complete</td><td><code>UI_TOAST_CHALLENGE_COMPLETE-1-1</code></td></tr>
+<tr><td>1</td><td><code>anvil_slam</code></td><td><code>ANVIL</code></td><td>Anvil Slam</td><td><code>BLOCK_ANVIL_LAND-0.8-1</code></td></tr>
+<tr><td>1</td><td><code>explosion</code></td><td><code>TNT</code></td><td>Explosion</td><td><code>ENTITY_GENERIC_EXPLODE-1-0.9</code></td></tr>
+<tr><td>1</td><td><code>thunder</code></td><td><code>LIGHTNING_ROD</code></td><td>Thunder</td><td><code>ENTITY_LIGHTNING_BOLT_THUNDER-0.8-1</code></td></tr>
+<tr><td>1</td><td><code>lightning_strike</code></td><td><code>BLAZE_ROD</code></td><td>Lightning Strike</td><td><code>ENTITY_LIGHTNING_BOLT_IMPACT-1-1</code></td></tr>
+<tr><td>1</td><td><code>critical_hit</code></td><td><code>DIAMOND_SWORD</code></td><td>Critical Hit</td><td><code>ENTITY_PLAYER_ATTACK_CRIT-1-1</code></td></tr>
+<tr><td>1</td><td><code>strong_hit</code></td><td><code>IRON_SWORD</code></td><td>Strong Hit</td><td><code>ENTITY_PLAYER_ATTACK_STRONG-1-0.9</code></td></tr>
+<tr><td>1</td><td><code>sweep_slash</code></td><td><code>GOLDEN_SWORD</code></td><td>Sweep Slash</td><td><code>ENTITY_PLAYER_ATTACK_SWEEP-1-1</code></td></tr>
+<tr><td>1</td><td><code>shield_break</code></td><td><code>SHIELD</code></td><td>Shield Break</td><td><code>ITEM_SHIELD_BREAK-1-1</code></td></tr>
+<tr><td>1</td><td><code>totem_revive</code></td><td><code>TOTEM_OF_UNDYING</code></td><td>Totem Revive</td><td><code>ITEM_TOTEM_USE-0.6-1.2</code></td></tr>
+<tr><td>1</td><td><code>trident_thunder</code></td><td><code>TRIDENT</code></td><td>Trident Thunder</td><td><code>ITEM_TRIDENT_THUNDER-0.8-1</code></td></tr>
+<tr><td>1</td><td><code>trident_hit</code></td><td><code>PRISMARINE_SHARD</code></td><td>Trident Hit</td><td><code>ITEM_TRIDENT_HIT-1-1</code></td></tr>
+<tr><td>1</td><td><code>crossbow_shot</code></td><td><code>CROSSBOW</code></td><td>Crossbow Shot</td><td><code>ITEM_CROSSBOW_SHOOT-1-1</code></td></tr>
+<tr><td>1</td><td><code>arrow_hit</code></td><td><code>ARROW</code></td><td>Arrow Hit</td><td><code>ENTITY_ARROW_HIT_PLAYER-1-1</code></td></tr>
+<tr><td>1</td><td><code>bell_toll</code></td><td><code>BELL</code></td><td>Bell Toll</td><td><code>BLOCK_BELL_USE-1-0.8</code></td></tr>
+<tr><td>1</td><td><code>beacon_power</code></td><td><code>BEACON</code></td><td>Beacon Power</td><td><code>BLOCK_BEACON_ACTIVATE-1-1.2</code></td></tr>
+<tr><td>1</td><td><code>firework_blast</code></td><td><code>FIREWORK_ROCKET</code></td><td>Firework Blast</td><td><code>ENTITY_FIREWORK_ROCKET_BLAST-1-1</code></td></tr>
+<tr><td>1</td><td><code>firework_twinkle</code></td><td><code>FIREWORK_STAR</code></td><td>Firework Twinkle</td><td><code>ENTITY_FIREWORK_ROCKET_TWINKLE-1-1</code></td></tr>
+<tr><td>1</td><td><code>firework_launch</code></td><td><code>GUNPOWDER</code></td><td>Firework Launch</td><td><code>ENTITY_FIREWORK_ROCKET_LAUNCH-1-1</code></td></tr>
+<tr><td>1</td><td><code>amethyst_chime</code></td><td><code>AMETHYST_SHARD</code></td><td>Amethyst Chime</td><td><code>BLOCK_AMETHYST_BLOCK_CHIME-1-1.2</code></td></tr>
+<tr><td>1</td><td><code>enchant_magic</code></td><td><code>ENCHANTING_TABLE</code></td><td>Enchant Magic</td><td><code>BLOCK_ENCHANTMENT_TABLE_USE-1-1.3</code></td></tr>
+<tr><td>1</td><td><code>glass_shatter</code></td><td><code>GLASS</code></td><td>Glass Shatter</td><td><code>BLOCK_GLASS_BREAK-1-0.8</code></td></tr>
+<tr><td>1</td><td><code>item_break</code></td><td><code>CLOCK</code></td><td>Item Break</td><td><code>ENTITY_ITEM_BREAK-0.8-0.8</code></td></tr>
+<tr><td>1</td><td><code>villager_yes</code></td><td><code>EMERALD</code></td><td>Villager Approval</td><td><code>ENTITY_VILLAGER_YES-1-1</code></td></tr>
+<tr><td>1</td><td><code>villager_celebrate</code></td><td><code>EMERALD_BLOCK</code></td><td>Villager Celebration</td><td><code>ENTITY_VILLAGER_CELEBRATE-1-1</code></td></tr>
+<tr><td>2</td><td><code>wither_spawn</code></td><td><code>WITHER_SKELETON_SKULL</code></td><td>Wither Spawn</td><td><code>ENTITY_WITHER_SPAWN-0.6-1</code></td></tr>
+<tr><td>2</td><td><code>wither_death</code></td><td><code>BONE</code></td><td>Wither Death</td><td><code>ENTITY_WITHER_DEATH-0.8-1</code></td></tr>
+<tr><td>2</td><td><code>wither_shoot</code></td><td><code>SOUL_SAND</code></td><td>Wither Shot</td><td><code>ENTITY_WITHER_SHOOT-1-1</code></td></tr>
+<tr><td>2</td><td><code>dragon_death</code></td><td><code>DRAGON_HEAD</code></td><td>Dragon Death</td><td><code>ENTITY_ENDER_DRAGON_DEATH-0.8-1</code></td></tr>
+<tr><td>2</td><td><code>dragon_growl</code></td><td><code>ENDER_EYE</code></td><td>Dragon Growl</td><td><code>ENTITY_ENDER_DRAGON_GROWL-0.6-1.4</code></td></tr>
+<tr><td>2</td><td><code>dragon_wings</code></td><td><code>ELYTRA</code></td><td>Dragon Wings</td><td><code>ENTITY_ENDER_DRAGON_FLAP-1-1</code></td></tr>
+<tr><td>2</td><td><code>ghast_scream</code></td><td><code>GHAST_TEAR</code></td><td>Ghast Scream</td><td><code>ENTITY_GHAST_SCREAM-1-1</code></td></tr>
+<tr><td>2</td><td><code>ghast_warn</code></td><td><code>FIRE_CHARGE</code></td><td>Ghast Warning</td><td><code>ENTITY_GHAST_WARN-1-1</code></td></tr>
+<tr><td>2</td><td><code>blaze_fire</code></td><td><code>BLAZE_POWDER</code></td><td>Blaze Fire</td><td><code>ENTITY_BLAZE_SHOOT-1-1</code></td></tr>
+<tr><td>2</td><td><code>creeper_hiss</code></td><td><code>CREEPER_HEAD</code></td><td>Creeper Hiss</td><td><code>ENTITY_CREEPER_PRIMED-1-1</code></td></tr>
+<tr><td>2</td><td><code>enderman_scream</code></td><td><code>ENDER_PEARL</code></td><td>Enderman Scream</td><td><code>ENTITY_ENDERMAN_SCREAM-0.8-1</code></td></tr>
+<tr><td>2</td><td><code>enderman_teleport</code></td><td><code>CHORUS_FRUIT</code></td><td>Enderman Blink</td><td><code>ENTITY_ENDERMAN_TELEPORT-1-1</code></td></tr>
+<tr><td>2</td><td><code>warden_roar</code></td><td><code>WITHER_ROSE</code></td><td>Warden Roar</td><td><code>ENTITY_WARDEN_ROAR-0.6-1</code></td></tr>
+<tr><td>2</td><td><code>warden_sonic_boom</code></td><td><code>PRISMARINE_CRYSTALS</code></td><td>Sonic Boom</td><td><code>ENTITY_WARDEN_SONIC_BOOM-0.6-1</code></td></tr>
+<tr><td>2</td><td><code>elder_guardian</code></td><td><code>PRISMARINE_BRICKS</code></td><td>Elder Guardian Curse</td><td><code>ENTITY_ELDER_GUARDIAN_CURSE-0.6-1</code></td></tr>
+<tr><td>2</td><td><code>phantom_bite</code></td><td><code>PHANTOM_MEMBRANE</code></td><td>Phantom Bite</td><td><code>ENTITY_PHANTOM_BITE-1-1</code></td></tr>
+<tr><td>2</td><td><code>fox_screech</code></td><td><code>SWEET_BERRIES</code></td><td>Fox Screech</td><td><code>ENTITY_FOX_SCREECH-1-1</code></td></tr>
+<tr><td>2</td><td><code>ravager_roar</code></td><td><code>IRON_AXE</code></td><td>Ravager Roar</td><td><code>ENTITY_RAVAGER_ROAR-1-1</code></td></tr>
+<tr><td>2</td><td><code>evoker_spell</code></td><td><code>ENCHANTED_BOOK</code></td><td>Evoker Spell</td><td><code>ENTITY_EVOKER_PREPARE_ATTACK-1-1</code></td></tr>
+<tr><td>2</td><td><code>vex_charge</code></td><td><code>FEATHER</code></td><td>Vex Charge</td><td><code>ENTITY_VEX_CHARGE-1-1</code></td></tr>
+<tr><td>2</td><td><code>shulker_teleport</code></td><td><code>SHULKER_SHELL</code></td><td>Shulker Warp</td><td><code>ENTITY_SHULKER_TELEPORT-1-1</code></td></tr>
+<tr><td>2</td><td><code>iron_golem_down</code></td><td><code>IRON_BLOCK</code></td><td>Iron Golem Down</td><td><code>ENTITY_IRON_GOLEM_DEATH-1-1</code></td></tr>
+<tr><td>2</td><td><code>piglin_brute</code></td><td><code>GOLD_BLOCK</code></td><td>Piglin Brute</td><td><code>ENTITY_PIGLIN_BRUTE_ANGRY-1-1</code></td></tr>
+<tr><td>2</td><td><code>hoglin_roar</code></td><td><code>PORKCHOP</code></td><td>Hoglin Roar</td><td><code>ENTITY_HOGLIN_ANGRY-1-1</code></td></tr>
+<tr><td>2</td><td><code>zoglin_roar</code></td><td><code>ROTTEN_FLESH</code></td><td>Zoglin Roar</td><td><code>ENTITY_ZOGLIN_ANGRY-1-1</code></td></tr>
+<tr><td>2</td><td><code>witch_laugh</code></td><td><code>POTION</code></td><td>Witch Laugh</td><td><code>ENTITY_WITCH_CELEBRATE-1-1</code></td></tr>
+<tr><td>2</td><td><code>pillager_cheer</code></td><td><code>WHITE_BANNER</code></td><td>Pillager Cheer</td><td><code>ENTITY_PILLAGER_CELEBRATE-1-1</code></td></tr>
+<tr><td>2</td><td><code>bell_resonate</code></td><td><code>GOLD_INGOT</code></td><td>Bell Resonance</td><td><code>BLOCK_BELL_RESONATE-1-1</code></td></tr>
+</tbody></table>
+
+</main>
+<script src="../js/main.js"></script>
+</body>
+</html>

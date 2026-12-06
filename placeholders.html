@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Placeholders - zDCombat Wiki</title>
+<meta name="description" content="Every variable usable in menus, HUD and messages.">
+<link rel="stylesheet" href="../css/style.css">
+<script>const WIKI_VERSION = "1.0.0";</script>
+</head>
+<body>
+<main>
+<h1>Placeholders</h1>
+
+<p>These work in every menu item (name, lore and head owner), in the HUD lines, and in the
+dynamic entry templates. Lore lines whose placeholders cannot be resolved are dropped
+instead of showing raw tokens.</p>
+
+<h2>Player and state</h2>
+<table>
+<thead><tr><th>Placeholder</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td><code>{player}</code></td><td>Viewer's name.</td></tr>
+<tr><td><code>{mode} / {mode_key}</code></td><td>Combat mode display name and config key.</td></tr>
+<tr><td><code>{streak} / {best_streak}</code></td><td>Current and best kill streak. {streak} renders with the emoji and color from <code>streak-display</code> in config.yml (fire emoji by default); use <code>{streak_number}</code> for the plain count.</td></tr>
+<tr><td><code>{kills} / {deaths} / {tags} / {logouts}</code></td><td>Lifetime stats.</td></tr>
+<tr><td><code>{kd}</code></td><td>Kill/death ratio.</td></tr>
+<tr><td><code>{bounty} / {bounty_claims}</code></td><td>Own bounty and bounty claim count.</td></tr>
+<tr><td><code>{pvp} / {personal_pvp} / {tagged} / {protection}</code></td><td>Status words for global PvP, personal PvP, tag and protection.</td></tr>
+<tr><td><code>{combat_time} / {protection_time}</code></td><td>Seconds left of tag or protection.</td></tr>
+<tr><td><code>{online} / {world} / {health} / {ping}</code></td><td>Server and player info.</td></tr>
+</tbody></table>
+
+<h2>Leaderboards</h2>
+<table>
+<thead><tr><th>Placeholder</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td><code>{top_kills_N_name} / {top_kills_N_value}</code></td><td>Position N (1-5) of the kills top. Same pattern for deaths, streaks and bounties.</td></tr>
+<tr><td><code>{entry_position} / {entry_name} / {entry_value}</code></td><td>Inside a dynamic block, the rendered entry.</td></tr>
+</tbody></table>
+
+<h2>Menus and effects</h2>
+<table>
+<thead><tr><th>Placeholder</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td><code>{name}</code></td><td>Inside a menu's default-lore, the item's own name.</td></tr>
+<tr><td><code>{status}</code></td><td>Driven by the item's status-source key.</td></tr>
+<tr><td><code>{description} / {particle} / {sound}</code></td><td>Effect page shared lore.</td></tr>
+<tr><td><code>{page} / {totalpages}</code></td><td>Effect page titles.</td></tr>
+</tbody></table>
+
+<h2>Messages</h2>
+<p>Message keys accept their own placeholders; these are the ones worth knowing:</p>
+<table>
+<thead><tr><th>Placeholder</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td><code>{time}</code></td><td>Formatted protection time, used in the protection messages (<code>protection-granted</code>).</td></tr>
+<tr><td><code>{victim}</code> / <code>{amount}</code></td><td>Kill titles accept them: the victim's name and, on bounty kills, the bounty amount.</td></tr>
+</tbody></table>
+
+<h2>PlaceholderAPI</h2>
+<p>With PlaceholderAPI installed, the same values are exposed as
+<code>%zdct_kills%</code>, <code>%zdct_deaths%</code>, <code>%zdct_streak%</code>,
+<code>%zdct_best_streak%</code>, <code>%zdct_bounty%</code>, <code>%zdct_tagged%</code>,
+<code>%zdct_combat_time%</code>, <code>%zdct_protection%</code>,
+<code>%zdct_pvp%</code> and <code>%zdct_mode%</code>. The expansion registers when
+<code>flags.placeholderapi-enabled</code> is true.</p>
+
+</main>
+<script src="../js/main.js"></script>
+</body>
+</html>

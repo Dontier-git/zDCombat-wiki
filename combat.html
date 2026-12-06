@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Combat Systems - zDCombat Wiki</title>
+<meta name="description" content="Modes, tagging, protection, rewards, streaks and bounties.">
+<link rel="stylesheet" href="../css/style.css">
+<script>const WIKI_VERSION = "1.0.0";</script>
+</head>
+<body>
+<main>
+<h1>Combat Systems</h1>
+
+<h2>Combat modes and attack speed</h2>
+<p>The active mode is <code>pvp.mode</code> in config.yml, changeable live from the menus or
+<code>/zdct mode</code>. Each mode applies a different generic attack speed attribute:</p>
+<table>
+<thead><tr><th>Mode</th><th>Speed</th><th>Feel</th></tr></thead>
+<tbody>
+<tr><td>SPAM</td><td>1024.0</td><td>No cooldown at all, classic 1.8 rhythm.</td></tr>
+<tr><td>COOLDOWN</td><td>4.0</td><td>The vanilla 1.9+ speed, about 1-2 hits per second.</td></tr>
+<tr><td>SEMISPAM</td><td>12.0</td><td>The bar fills very fast, about 4-6 hits per second.</td></tr>
+<tr><td>TRIGGER</td><td>8.0</td><td>Faster than vanilla, about 3-4 hits per second.</td></tr>
+</tbody></table>
+
+<h2>Combat tag</h2>
+<p>Any PvP hit tags both players for <code>combat-tag.duration-seconds</code> (15 by default).
+The tag announces itself with two personalized messages instead of one generic one: the
+victim sees <code>combat-tagged-by</code> ("{player} has hit you! You are in combat for
+{seconds}s. Do not disconnect or you will be punished!") and the attacker sees
+<code>combat-tagged-target</code> ("You tagged {player}! You are both in combat for
+{seconds}s."). While tagged, the restrictions in the <code>flags</code> section apply, the action bar and
+boss bar count the time down, and every new hit resets the timer when
+<code>extend-on-hit</code> is true. Arrows, tridents, snowballs and other projectiles fired by a player tag as well
+(<code>combat-tag.tag-on-projectile</code>, true by default; false = melee only). When the tag expires naturally the player gets a short
+<code>end-invulnerability-seconds</code> window, an exit message and sound, and optionally a
+teleport to spawn (<code>teleport-spawn-on-combat-end</code>).</p>
+
+<h3>Action bar</h3>
+<p>The bar repeats <code>bar-symbol</code> once per second of tag duration, so a 15 second
+tag draws 15 bars. Filled segments use <code>color-healthy</code>, <code>color-warning</code>
+or <code>color-danger</code> depending on how much time is left, empty segments use
+<code>color-empty</code>, and <code>format</code> wraps everything. Disable it with
+<code>combat-tag.actionbar.enabled: false</code>.</p>
+<p>When the tag ends and the counter disappears, the action bar shows
+<strong>&#10004; You are no longer in combat! &#10004;</strong> for
+<code>exit-message-seconds</code> (3 by default) instead of going blank. The text is
+<code>combat-exit-actionbar</code> in messages.yml and the whole feature is switched with
+<code>combat-tag.actionbar.exit-message</code>. It also appears when a kill releases the killer from combat
+(<code>remove-tag-after-kill</code>), but not on death or logout.</p>
+
+<h3>Boss bar</h3>
+<p>A second display at the top of the screen with configurable color and style. Its color
+drains from green through yellow to red as the time runs out.</p>
+
+<h3>Combat logout</h3>
+<p>The logout death counts as a REAL PvP kill: zDCombat stores the attacker on the
+victim before the kill runs, so external reward plugins (KillRewards and friends) see
+<code>getKiller()</code> correctly and pay out, and the death message names the killer
+with a dedicated template (<code>combat-logout-kill</code> in deathmessages.yml) instead of
+a plain "X died". Disconnecting while tagged runs <code>combat-tag.combat-logout.command</code> on the
+console (<code>kill %player%</code> by default), optionally scatters the inventory first and
+broadcasts the event. The whole punishment turns off with
+<code>combat-tag.combat-logout.enabled: false</code>.</p>
+
+<h2>New player protection</h2>
+<p>First-time joiners get <code>new-player-protection.duration-minutes</code> of immunity.
+Attacking someone removes it when <code>break-on-attack</code> is true. While it lasts, a
+boss bar counts the remaining time down and shifts color; at zero the bar disappears and the
+player receives the title, message and sound configured under
+<code>new-player-protection.on-expire</code>. Set any of those three values to
+<code>""</code> to remove it.</p>
+
+<h2>Kill rewards and streaks</h2>
+<p><code>KillRewards</code> pays by itself: every credited kill checks each reward
+entry's <code>kills</code> interval, and when the killer's total reaches a multiple the
+entry's console commands run and its message is shown (see the config page). Streaks
+are still tracked for the <code>{streak}</code> variable, the tops and
+<code>/zdct streak</code>, shown with the configurable emoji and color of
+<code>streak-display</code>; the old streak broadcast/reward system was removed. A credited
+kill is one that passes the <code>target-cooldown</code> checks: the same victim needs
+<code>same-target-seconds</code> of separation and, optionally, any two kills need
+<code>any-target-seconds</code>. Killing the same victim too fast also triggers the
+<code>anti-kill-abuse</code> warning command.</p>
+
+<h2>Loot protection</h2>
+<p>For <code>loot-protection.seconds</code> after a PvP death only the killer can pick up the
+victim's drops; everyone else gets the loot-protected message.</p>
+
+<h2>Bounties</h2>
+<p>Players place bounties with <code>/zdct bounty &lt;player&gt; &lt;amount&gt;</code> or the
+standalone <code>/bounty</code> command (alias <code>/bounties</code>, permission
+<code>zdct.bounty.use</code>), which works exactly the same: place, <code>list</code>,
+<code>view &lt;player&gt;</code> and <code>clear &lt;player&gt;</code>. The minimum is
+<code>bounties.min-amount</code> (1000 by default). With
+<code>bounties.require-money: true</code> (the default) a bounty costs real money through
+Vault: placing a bounty of 5000 withdraws those 5000 from <strong>your</strong> balance
+immediately, and the killer receives the full accumulated bounty when they kill the target.
+If Vault is missing, the plugin falls back to <code>bounties.claim-commands</code> (console
+commands with <code>{killer}</code>, <code>{victim}</code> and <code>{amount}</code>).
+The target gets a warning title and sound, the server gets a broadcast with the bounty
+prefix, and when the target is killed the killer receives a claim title. When an admin
+clears a bounty (<code>/zdct bounty clear &lt;player&gt;</code>), the money is refunded to
+everyone who contributed. The bounty board menu lists every active bounty with the
+targets' heads.</p>
+
+<h2>Item cooldowns</h2>
+<p>Ender pearls, golden apples and enchanted golden apples get custom cooldowns
+(<code>item-cooldowns</code>). The global <code>only-in-combat</code> option decides whether
+they run at all times or only while tagged, and every item can override it with its own
+<code>only-in-combat</code> (true = only in combat, false = at all times, even outside
+combat). Golden apples and
+enchanted golden apples (Notch apples) both default to 5 seconds now.
+While an apple or pearl cooldown runs, the remaining seconds show in the action bar:
+appended to the combat bar when tagged, alone when not. Trying to use the item during the
+cooldown shows a warning once per attempt, in the action bar instead of chat spam. Players
+covered by <code>bypass-op</code> (see below) skip these cooldowns.</p>
+
+<h2>Protected zones</h2>
+<p>While tagged, players cannot enter PvP-protected regions in any way: the step towards
+the border is cancelled the moment it is requested (no crossing, not even for a single
+tick), teleports are cancelled, and a player who somehow ended up inside is
+moved out to the nearest safe spot immediately. Ender pearls are checked three times: before the throw (the flight is simulated with the real
+pearl physics and the launch is cancelled if it would land inside a protected region), every tick
+while the pearl flies (a pearl that enters the region, or is about to, is removed and given back),
+and when it lands or teleports (the teleport is cancelled and the pearl returned). Players riding a
+boat, horse or minecart cannot be carried into a region either: the vehicle is moved back. Chorus fruit works the same way: if any possible landing spot of its
+random teleport (the full 8-block radius) touches a protected region, eating it is
+cancelled with a message. Nothing slips in.</p>
+<p>The visible wall follows the EXACT border of the WorldGuard region: it is drawn the
+moment you enter combat, it is always straight and region-aligned (never curved around the
+player), and it NEVER disappears while the combat lasts. ONLY the tagged player sees
+it: it is drawn client-side, the real world is never modified (no block is replaced,
+broken or marked) and every other player keeps playing normally. To the tagged player the
+crystal behaves like a solid wall: punching it shows no crack and can never break the
+real block behind it, right clicking it (with an empty hand, a block, a bucket, a spawn egg, an
+ender pearl or anything else) does nothing and cannot remove it, and it never flickers. The wall only occupies AIR cells, liquids and cells fully
+enclosed by opaque blocks (pre-drawn so tunnels always meet the barrier): it never
+replaces any visible solid block, so floors, WALLS, roofs and everything built stay
+intact while the crystal climbs over buildings and stands on the world and it is drawn as one solid, hole-free stretch of the border around the player;
+while he digs down towards the zone the underground part follows him and the barrier
+appears as he tunnels. Walking away and coming back,
+turning the camera, flying or digging down does not remove a single block; it only grows if
+you get near another part of the border. The border columns replace every block, including
+carpets, tall grass and solid ground, so the wall is a complete slab with no holes and you
+can never stand inside the crystal (the wall columns are inside the region, which you
+cannot enter). It covers deep underground too (<code>wall.protect-below: true</code>, depth
+<code>wall.depth: 20</code>), so a player who digs down and tunnels towards the zone still
+sees the crystal and is still blocked. The wall is INDESTRUCTIBLE for the tagged
+player: the break and the dig animation are cancelled, so the real block behind the
+crystal can never be broken or marked through the wall. The wall also heals itself: it is
+re-sent instantly after every action, again one second later, when a chunk reloads on the
+client, and healed every second, so it never flickers away. The plugin intercepts every block update that the server sends for a wall cell and replaces it with the crystal before it reaches the player, so a click (left or right, with any item) does not make the crystal disappear. It uses ProtocolLib when it is installed and its own built-in packet filter otherwise, and the console says which one is active when the plugin starts. If the built-in filter cannot start on a server version, the console warns and the crystal is resent a few milliseconds after every click instead. When the combat ends the wall
+vanishes without a trace (also on logout and on death). Use a full block for
+<code>protected-zones.wall.material</code> (default <code>RED_STAINED_GLASS</code>): glass
+panes render with a broken color, so a wrong material falls back to red stained glass,
+never to plain white glass. Config: <code>enabled</code> (true),
+<code>block-entry</code> (true), <code>wall.enabled</code> (true),
+<code>wall.radius</code> (24, how far around the player the border is drawn),
+<code>wall.depth</code> (20), <code>wall.height-above</code> (10),
+<code>wall.protect-below</code> (true) and <code>wall.max-blocks</code> (20000).
+<code>pushback.enabled</code> (default false) with <code>pushback.horizontal</code> (0.5)
+and <code>pushback.vertical</code> (0.35) pushes the player back when he touches the
+border: the push points AWAY from the region surface (not just opposite to the last step)
+and is applied one tick after the movement revert, so it always lands even with strong
+values like <code>horizontal: 5</code>. With <code>wall.enabled: false</code> and
+<code>pushback.enabled: true</code> you get zones with NO crystal, only the push. The
+feature requires WorldGuard; without it, it turns itself off.</p>
+
+<h2>New protection boss bar</h2>
+<p>The new player protection bar is titled <code>New Protection</code> and shows the time
+left properly formatted (for example <code>29m 59s</code>) instead of a raw second count. It
+follows the player across relogs: if you leave and come back while the protection is still
+running, the bar appears again right away and stays until the protection is removed. Error
+and denial sounds (blocked item, blocked action, blocked command) are heard only by the
+player who caused them, never by the players around.</p>
+
+<h2>Bypass op</h2>
+<p>The config section <code>bypass-op.enabled</code> (default <code>false</code>) decides
+how operators are treated during combat. With the default <code>false</code>, operators
+are treated exactly like normal players: no bypasses at all. With <code>true</code>, every
+op, and any player with the <code>zdct.bypass-op</code> permission (default
+<code>false</code>), can do everything while tagged: use blocked commands, use blocked
+items, skip the item cooldowns and ignore every combat restriction.</p>
+
+<h2>Combat modes and attack speed</h2>
+<p>Every combat mode is a block under <code>pvp-modes</code> in <code>config.yml</code>. The server
+starts in the mode named by <code>pvp.mode</code> and it can be changed live with
+<code>/zdct mode &lt;id&gt;</code> or from the menus. The four bundled modes are only examples:
+copy any block, give it a new id and you have your own PvP mode, as slow or as fast as you want.</p>
+<table>
+<thead><tr><th>Option</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>display-name</td><td>Name shown in messages, menus and placeholders.</td></tr>
+<tr><td>attack-speed</td><td>Attack speed of every player, from 0.1 to 1024.0. 4.0 is vanilla 1.9+. Higher refills the cooldown bar faster, lower makes hits slower. 1024.0 keeps the bar always full, exactly like 1.8 where there is no cooldown.</td></tr>
+<tr><td>sweep</td><td><code>true</code> keeps the 1.9+ sword sweep. <code>false</code> removes it like 1.8: sweep damage is cancelled, and with ProtocolLib installed the sweep particle and sound are removed too.</td></tr>
+<tr><td>reset-hit-delay</td><td>Clears the attacker's own hit delay on every hit, so fast trades behave like 1.8 spam PvP.</td></tr>
+<tr><td>knockback.horizontal</td><td>Push away from the attacker. 0.55 recreates 1.8 PvP; 0.42 is a boosted modern value.</td></tr>
+<tr><td>knockback.vertical</td><td>Upward boost of the victim, 0.40 for 1.8 feel, 0.36 for modern modes.</td></tr>
+<tr><td>knockback.sprint-extra</td><td>Extra horizontal push added when the attacker is sprinting.</td></tr>
+</tbody></table>
+<pre><code>pvp-modes:
+  slowduel:
+    display-name: "Slow Duel"
+    attack-speed: 2.0
+    sweep: true
+    reset-hit-delay: false
+    knockback:
+      horizontal: 0.40
+      vertical: 0.35
+      sprint-extra: 0.10</code></pre>
+<p>Switch to it with <code>/zdct mode slowduel</code>. To get a button in the mode menu, copy a button
+of <code>menus/pvp_mode.yml</code> and use your id in <code>status-source</code> and in
+<code>[toggleflag] mode:slowduel</code>.</p>
+
+<div class="callout">
+<strong>Sweep particle.</strong> The server sends the sweep particle and sound itself and Bukkit
+cannot stop them. Without ProtocolLib a mode with <code>sweep: false</code> still removes the sweep
+damage, but the animation can remain visible. Install ProtocolLib to remove the animation and the
+sound as well.
+</div>
+
+<h2>Knockback</h2>
+<p><code>knockback.enabled</code> turns on custom PvP knockback: one tick after every hit the
+victim is pushed with the velocity of the active mode, overriding the weak vanilla 1.9+ knockback.
+<code>knockback.apply-to-projectiles</code> also pushes the victim of a player's arrow or trident.
+Values are changed with <code>/zdct reload</code>.</p>
+
+<h2>Command blocking in combat</h2>
+<p><code>combat-tag.command-blocking</code> decides what tagged players can run:</p>
+<table>
+<thead><tr><th>Option</th><th>Behaviour</th></tr></thead>
+<tbody>
+<tr><td>enabled: false</td><td>Legacy behaviour: only the blocklist flags in flags.yml apply.</td></tr>
+<tr><td>whitelist-mode: true</td><td>Whitelist mode: ONLY the commands under <code>whitelist</code> (msg, tell, r...) work while tagged; every other command is blocked.</td></tr>
+<tr><td>whitelist-mode: false</td><td>Total mode: EVERY command is blocked in combat, no matter what.</td></tr>
+<tr><td>always-allowed</td><td>Commands that never get blocked in either mode (zdct, zdcombat) so staff keeps control.</td></tr>
+<tr><td>blocked-commands</td><td>Legacy list used by the block-custom-command-list flag when blocking is disabled.</td></tr>
+</tbody></table>
+
+<h2>Death messages that always arrive</h2>
+<p>With <code>deathmessages.force-broadcast: true</code> (default) zDCombat takes the death
+message away from Minecraft and from every other death message plugin and sends its own
+custom message one tick later to the whole server, so nothing can cancel or replace it.
+With false the custom message is handed back to Minecraft to broadcast normally. The prefix
+lives in <code>prefix.death</code> in config.yml, next to the combat and bounty prefixes.
+Cosmetic flags add more to each PvP death: <code>drop-head-on-death</code> drops the
+victim's head, <code>lightning-on-death</code> strikes a harmless lightning effect and
+<code>firework-on-death</code> launches a firework.</p>
+
+<h2>Blocked items in PvP</h2>
+<p>The separate <a href="blockeditems.html">blocked_items.yml</a> lists every item of the
+game. Set an item to false and players (depending on
+<code>blocked-items.scope</code>: while tagged, or always) cannot use it at all: no right
+click, no eating, no placing, no shooting, and a blocked weapon cannot even land a hit.
+Every block shows a title, a chat message and a sound. See the
+<a href="blockeditems.html">Blocked Items page</a>.</p>
+
+<h2>Restriction flags</h2>
+<p><a href="flags.html">flags.yml</a> holds 128 independent toggles covering movement,
+commands, world interaction, items, zones, teams, punishments, protection, death, display,
+anti abuse, rewards and system behaviour. Each one has its comment in the file, its wiki
+entry, and can be flipped live from the menus or with /zdct reload.</p>
+
+</main>
+<script src="../js/main.js"></script>
+</body>
+</html>

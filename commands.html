@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Commands - zDCombat Wiki</title>
+<meta name="description" content="Every zDCombat command and its permission.">
+<link rel="stylesheet" href="../css/style.css">
+<script>const WIKI_VERSION = "1.0.0";</script>
+</head>
+<body>
+<main>
+<h1>Commands</h1>
+
+<p>All commands live under <code>/zdct</code> (alias <code>/zdcombat</code>). Menus are
+<strong>not</strong> opened with <code>/zdct</code>: every menu is opened only by the commands that
+you list in its own <code>open_commands</code> option (see <a href="menus.html">Menu System</a>). A menu
+whose <code>open_commands</code> is empty cannot be opened with a command at all.</p>
+
+<div class="callout ok">
+<strong>Default menu commands.</strong> Player menu: <code>/pmenu</code>, <code>/playermenu</code>, <code>/mymenu</code>.
+Settings menu (staff): <code>/amenu</code>, <code>/adminmenu</code>, <code>/zdcadmin</code>.
+Kill rewards: <code>/killrewards</code>, <code>/krewards</code>. Kill effects: <code>/killeffects</code>,
+<code>/keffects</code>. Kill sounds: <code>/killsounds</code>, <code>/ksounds</code>.
+Bounty board: <code>/bounties</code>. Tops: <code>/tops</code>, <code>/top</code>. Combat mode: <code>/pvpmode</code>.
+Systems: <code>/pvpsettings</code>. Flags: <code>/zflags</code>. All of them can be changed or removed in the menu files.
+</div>
+
+<table>
+<thead><tr><th>Command</th><th>Permission</th><th>Action</th></tr></thead>
+<tbody>
+<tr><td><code>/zdct help</code></td><td>none</td><td>Command list.</td></tr>
+<tr><td><code>/zdct reload</code></td><td>zdct.reload</td><td>Re-reads every file and validates it. On an error it prints <code>file:line: problem</code> and changes nothing on disk.</td></tr>
+<tr><td><code>/zdct pvp &lt;on|off&gt;</code></td><td>zdct.pvp.toggle</td><td>Global PvP switch with broadcast.</td></tr>
+<tr><td><code>/zdct mode &lt;id&gt;</code></td><td>zdct.mode</td><td>Changes the combat mode live. Any id defined under <code>pvp-modes</code>.</td></tr>
+<tr><td><code>/zdct keepinventory &lt;on|off&gt;</code></td><td>zdct.keepinventory</td><td>Keep inventory on PvP death.</td></tr>
+<tr><td><code>/zdct stats [player]</code></td><td>zdct.stats</td><td>Kills, deaths, tags, logouts, streaks.</td></tr>
+<tr><td><code>/zdct top &lt;kills|deaths|streaks|bounties&gt;</code></td><td>zdct.top</td><td>Leaderboards.</td></tr>
+<tr><td><code>/zdct streak [player]</code></td><td>zdct.streak.view</td><td>Current and best streak.</td></tr>
+<tr><td><code>/bounties</code></td><td>zdct.bounty.use</td><td>Opens the bounty board menu. <code>/bounty</code> and <code>/bounty list</code> do the same.</td></tr>
+<tr><td><code>/bounty add &lt;player&gt; &lt;amount&gt;</code></td><td>zdct.bounty.use</td><td>Places a bounty on an online player. With <code>bounties.require-money</code> (default true) the amount is withdrawn from your Vault balance immediately. One bounty per player: you cannot add twice on the same target, use <code>/bounty edit</code>.</td></tr>
+<tr><td><code>/bounty edit &lt;player&gt; &lt;amount&gt;</code></td><td>zdct.bounty.use</td><td>Changes YOUR own bounty on that player: raising it charges the difference, lowering it refunds the difference.</td></tr>
+<tr><td><code>/bounty delete &lt;player&gt;</code></td><td>zdct.bounty.use</td><td>Removes YOUR bounty on that player and refunds your money. Tab-complete only lists the players you placed a bounty on; you can never delete somebody else's bounty.</td></tr>
+<tr><td><code>/bounty view &lt;player&gt;</code></td><td>zdct.bounty.use</td><td>Shows the current bounty on a player.</td></tr>
+<tr><td><code>/zdct bounty delete|edit ...</code></td><td>zdct.bounty.use</td><td>The same subcommands also work under <code>/zdct bounty</code>; <code>/zdct bounty clear &lt;player&gt;</code> (zdct.bounty.admin) removes the whole bounty and refunds every contributor.</td></tr>
+<tr><td><code>/zdct world &lt;world&gt; &lt;on|off&gt;</code></td><td>zdct.world.toggle</td><td>Per-world PvP, saved to config.yml.</td></tr>
+<tr><td><code>/zdct toggle</code></td><td>zdct.toggle</td><td>Toggles your own PvP.</td></tr>
+<tr><td><code>/zdct protection</code></td><td>zdct.protection</td><td>Shows your remaining protection time.</td></tr>
+<tr><td><code>/zdct protection on [player]</code></td><td>zdct.protection.on (zdct.protection.on.others for others)</td><td>Grants the standard protection duration.</td></tr>
+<tr><td><code>/zdct protection off [player]</code></td><td>zdct.protection.off (zdct.protection.off.others for others)</td><td>Removes an active protection.</td></tr>
+<tr><td><code>/zdct effect list [kill|sound]</code></td><td>zdct.effect.manage</td><td>Lists every kill effect or kill sound id.</td></tr>
+<tr><td><code>/zdct effect give|take &lt;player&gt; &lt;kill|sound&gt; &lt;effect&gt;</code></td><td>zdct.effect.manage</td><td>Grants or revokes a kill effect or kill sound.</td></tr>
+<tr><td><code>/zdct give &lt;bounty|kills|deaths|streak&gt; &lt;player&gt; &lt;amount&gt;</code></td><td>zdct.give</td><td>Gives a bounty or stats.</td></tr>
+<tr><td><code>/zdct info</code></td><td>zdct.info</td><td>Server-wide combat status.</td></tr>
+<tr><td><code>/zdct debug [player]</code></td><td>zdct.debug</td><td>Live tag, protection, streak and bounty state of a player.</td></tr>
+<tr><td><code>/zdct version</code></td><td>none</td><td>Plugin and API version.</td></tr>
+</tbody></table>
+
+<h2>Protection command</h2>
+<p><code>/zdct protection</code> with no argument still shows the remaining time.
+<code>/zdct protection on [player]</code> grants the standard protection duration, and
+<code>/zdct protection off [player]</code> removes it again. While the protection lasts, a
+boss bar counts the remaining time down and its color shifts from green through yellow to
+red. The first message when the protection starts shows the time (<code>{time}</code>),
+and removing the protection always shows a message, no matter whether it was removed by an
+attack, an admin or the timer. The four permission nodes
+(<code>zdct.protection.on</code>, <code>zdct.protection.off</code>,
+<code>zdct.protection.on.others</code>, <code>zdct.protection.off.others</code>) are
+independent: you can give a player only <code>off</code>, or only <code>on</code>, and the
+<code>.others</code> pair only affects other players. See the
+<a href="permissions.html">Permissions page</a>.</p>
+
+</main>
+<script src="../js/main.js"></script>
+</body>
+</html>

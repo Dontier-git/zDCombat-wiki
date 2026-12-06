@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Messages - zDCombat Wiki</title>
+<meta name="description" content="messages.yml, prefixes and death message templates.">
+<link rel="stylesheet" href="../css/style.css">
+<script>const WIKI_VERSION = "1.0.0";</script>
+</head>
+<body>
+<main>
+<h1>Messages</h1>
+
+<h2>Prefixes</h2>
+<p>Three independent prefixes keep each message family consistent:</p>
+<table>
+<tr><td><code>prefix.combat</code> (config.yml)</td><td>Tags, toggles, blocks, errors, stats and everything else combat related.</td></tr>
+<tr><td><code>prefix.bounty</code> (config.yml)</td><td>Bounty messages and broadcasts.</td></tr>
+<tr><td><code>prefix.death</code> (config.yml)</td><td>Custom death messages only, easy to edit next to the other two prefixes.</td></tr>
+</table>
+<p>A <code>prefix</code> key inside deathmessages.yml still works as a legacy fallback while
+it is present, but <code>prefix.death</code> in config.yml wins.</p>
+
+<h2>messages.yml</h2>
+<p>Every text the plugin sends lives here, grouped and commented: help lines, errors, tag
+messages, protection, effects, bounties, streaks, leaderboards, debug output and the status
+words (<code>status-enabled</code>, <code>status-disabled</code>, <code>status-selected</code>)
+that menu items reuse. Placeholders are written as <code>{name}</code> and each message
+documents which ones it accepts.</p>
+
+<h2>Combat tag and kill messages</h2>
+<p>A tag now sends two personalized messages instead of one generic one:
+<code>combat-tagged-by</code> goes to the victim ("{player} has hit you! You are in combat
+for {seconds}s. Do not disconnect or you will be punished!") and
+<code>combat-tagged-target</code> goes to the attacker ("You tagged {player}! You are both
+in combat for {seconds}s."). Every PvP kill also shows the killer a kill title:
+<code>kill-title</code> with <code>kill-subtitle</code> (accepts <code>{victim}</code>), or
+<code>bounty-kill-title</code> with <code>bounty-kill-subtitle</code> (accepts
+<code>{victim}</code> and <code>{amount}</code>) when the victim had a bounty &mdash; the
+bounty title has priority.</p>
+
+<h2>New and removed keys in this version</h2>
+<table>
+<thead><tr><th>Key</th><th>Used for</th></tr></thead>
+<tbody>
+<tr><td><code>combat-tagged-by</code></td><td>Personal tag message for the victim.</td></tr>
+<tr><td><code>combat-tagged-target</code></td><td>Personal tag message for the attacker.</td></tr>
+<tr><td><code>kill-title</code> / <code>kill-subtitle</code></td><td>Title shown to the killer on every PvP kill (accepts {victim}).</td></tr>
+<tr><td><code>bounty-kill-title</code> / <code>bounty-kill-subtitle</code></td><td>Shown instead of the kill title when the victim had a bounty (accepts {victim} and {amount}).</td></tr>
+<tr><td><code>protection-granted</code></td><td>Protection started; now uses {time}, the formatted protection time.</td></tr>
+<tr><td><code>protection-granted-manual</code></td><td>Protection granted with /zdct protection on.</td></tr>
+<tr><td><code>protection-granted-other</code></td><td>Protection granted to another player.</td></tr>
+<tr><td><code>protection-removed</code></td><td>Protection removed (attack, admin or timer).</td></tr>
+<tr><td><code>protection-removed-other</code></td><td>The protection of another player was removed.</td></tr>
+<tr><td><code>protection-not-active-other</code></td><td>Tried to remove the protection of a player who has none.</td></tr>
+<tr><td><code>protected-zone-entry</code></td><td>A tagged player tried to enter a PvP-protected region.</td></tr>
+<tr><td><code>protected-zone-expelled</code></td><td>A tagged player was pushed out of a protected zone he was standing in.</td></tr>
+<tr><td><code>protected-zone-pearl</code></td><td>A tagged player tried to throw an ender pearl that would land inside a protected zone, or the pearl was removed on the way.</td></tr>
+<tr><td><code>protected-zone-teleport</code></td><td>A tagged player tried to eat chorus fruit (or another teleport item) that could land inside a protected zone.</td></tr>
+<tr><td><code>bounty-no-money</code></td><td>Not enough money for the bounty (bounties.require-money).</td></tr>
+<tr><td><code>bounty-duplicate</code></td><td>The player tried to place a second bounty on the same target; use /bounty edit instead.</td></tr>
+<tr><td><code>bounty-edited</code></td><td>The player changed his own bounty share with /bounty edit.</td></tr>
+<tr><td><code>bounty-edit-none</code></td><td>/bounty edit on a target the player never funded.</td></tr>
+<tr><td><code>bounty-deleted</code></td><td>The player removed his own bounty with /bounty delete and got the money back.</td></tr>
+<tr><td><code>bounty-delete-none</code></td><td>/bounty delete on a target the player never funded.</td></tr>
+<tr><td><code>default-kill-sound-set</code></td><td>A default kill sound was picked from the settings menu.</td></tr>
+<tr><td><code>combat-exit-actionbar</code></td><td>Action bar text shown when the combat ends and the timer disappears.</td></tr>
+<tr><td><code>killreward-claimed</code>, <code>killreward-already-claimed</code>, <code>killreward-not-enough</code>, <code>killreward-no-economy</code>, <code>killreward-dropped</code></td><td>Feedback of the kill rewards menu: claimed, already claimed, not enough kills, money reward without an economy plugin, items dropped because the inventory was full.</td></tr>
+<tr><td><code>killreward-bonus</code></td><td>Label shown in the reward lore for every command that a reward runs.</td></tr>
+<tr><td><code>bounty-disabled</code></td><td>Sent when <code>bounties.enable</code> is false and someone uses a bounty command.</td></tr>
+</tbody></table>
+<p>Each entry of the <code>KillRewards</code> section in config.yml still defines its own
+<code>message</code> text (the interval rewards); the kill rewards menu uses the <code>killreward-*</code> keys above. The bounty claim broadcast
+(<code>bounty-claimed</code>) is now a pure congratulation &mdash; it never mentions
+money, because the economy plugin announces the payment itself through the
+<code>bounties.payment</code> commands.</p>
+<p>Removed keys: <code>combat-enter</code> (replaced by the two personalized tag messages)
+and <code>default-death-effect-set</code> (replaced by <code>default-kill-sound-set</code>).</p>
+
+<h2>deathmessages.yml</h2>
+
+<p>Player names (victim and killer, <code>{victim}</code> and <code>{killer}</code>) are
+wrapped in <code>&f</code> (white) in every default template, so names stand out in white
+against the gray prose. Add a <code>combat-logout-kill.messages</code> list to style the
+message shown when a tagged player disconnects and the combat-logout kill runs: it
+supports <code>{victim}</code> and <code>{killer}</code>.</p>
+<p>Death messages use four variables: <code>{victim}</code> is the player that died,
+<code>{killer}</code> the player that killed them, <code>{weapon}</code> the EXACT name of
+the item the killer was holding — a custom display name from itemEdit or any other plugin
+is shown as-is with its colors, a plain item shows its readable name ("Iron Sword") and an
+empty hand shows <code>hand-name</code> — and <code>{mob}</code> the mob type that caused
+the death. One line is picked at random each time.</p>
+<table>
+<tr><td><code>pvp.sword / axe / trident / bow / crossbow</code></td><td>Templates per weapon category, using <code>{killer}</code> and <code>{weapon}</code>.</td></tr>
+<tr><td><code>hand-name</code></td><td>Shown instead of <code>{weapon}</code> when the killer used no item at all (default "their bare hands").</td></tr>
+<tr><td><code>pvp.generic</code></td><td>Fallback for PvP kills without a recognized weapon.</td></tr>
+<tr><td><code>mobs.all</code></td><td>Every mob death, using <code>{mob}</code>. Override a single mob with its own list, for example <code>ZOMBIE: [...]</code>.</td></tr>
+<tr><td><code>causes.&lt;cause&gt;</code></td><td>Every vanilla damage cause has entries: fall, lava, drowning, suffocation, void, lightning, starvation, poison, wither, freeze, cramming and the rest.</td></tr>
+<tr><td><code>causes.default</code></td><td>Required fallback for anything unusual.</td></tr>
+</table>
+<div class="callout">
+If <code>causes.default</code> and <code>pvp.generic</code> are both empty the validator
+reports it and the plugin enters safe mode, because deaths would have no text at all.
+</div>
+
+<h2>discord.yml</h2>
+<p>Webhook endpoints, usernames, avatars and message templates for combat enters and exits,
+kills, combat logouts, streaks and bounty events. The <code>discord.enabled</code> master
+switch in config.yml turns everything off at once.</p>
+
+</main>
+<script src="../js/main.js"></script>
+</body>
+</html>

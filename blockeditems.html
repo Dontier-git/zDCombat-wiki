@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blocked Items - zDCombat Wiki</title>
+<meta name="description" content="The blocked_items.yml PvP item blacklist.">
+<link rel="stylesheet" href="../css/style.css">
+<script>const WIKI_VERSION = "1.0.0";</script>
+</head>
+<body>
+<main>
+<h1>Blocked Items</h1>
+
+<p><code>blocked_items.yml</code> lists <strong>every item of the game</strong>. Each item can be
+written in two ways, and every option of the file has a short tip comment above it.</p>
+
+<h2>Simple form</h2>
+<table>
+<tr><td><code>ACACIA_BOAT: true</code></td><td>The item CAN be used. This is the default for everything.</td></tr>
+<tr><td><code>ACACIA_BOAT: false</code></td><td>The item is BLOCKED in every world, following <code>blocked-items.scope</code> of config.yml.</td></tr>
+</table>
+
+<h2>Item with its own rules</h2>
+<p>Replace the value by a group to choose <em>where</em> and <em>when</em> that one item is blocked.
+The mace is shipped as an example of an item blocked only in some worlds, and the elytra as an
+example of an item blocked in the whole server:</p>
+<pre><code>  # Blocked only in the worlds listed below.
+  MACE:
+    # true = blocked, false = allowed again without deleting this block.
+    blocked: true
+    # Worlds where it is blocked, one per line. Delete the whole 'worlds'
+    # option (or leave it empty) to block it in every world.
+    worlds:
+      - world
+      - world_nether
+    # combat = blocked only while in combat, everywhere = blocked at all times.
+    # Delete this line to use blocked-items.scope of config.yml.
+    scope: combat
+
+  # Blocked in the whole server, always (even outside combat).
+  ELYTRA:
+    blocked: true
+    scope: everywhere</code></pre>
+<table>
+<thead><tr><th>Option</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>blocked</code></td><td><code>true</code> blocks the item, <code>false</code> allows it again without deleting the group. Default: true.</td></tr>
+<tr><td><code>worlds</code></td><td>List of world names (exact folder names, for example <code>world</code>, <code>world_nether</code>, <code>world_the_end</code>). The item is blocked only in those worlds. No <code>worlds</code> option or an empty list = every world. To add another world, add one more <code>- name</code> line.</td></tr>
+<tr><td><code>scope</code></td><td><code>combat</code> = blocked only while the player is in combat, <code>everywhere</code> = blocked at all times. Without it the item uses <code>blocked-items.scope</code> of config.yml.</td></tr>
+</tbody></table>
+<p>To block an item in one world only, copy the mace group, change the item name and the world list. To block an item
+in the whole server write <code>ITEM: false</code>, or a group with <code>scope: everywhere</code> if it must also work
+outside combat.</p>
+
+<h2>Scope</h2>
+<p><code>blocked-items.scope</code> in config.yml is the default for every item that does not write its own
+<code>scope</code>:</p>
+<table>
+<tr><td><code>combat</code></td><td>Only players tagged in combat are affected (default).</td></tr>
+<tr><td><code>everywhere</code></td><td>Nobody can use a blocked item, tagged or not.</td></tr>
+</table>
+
+<h2>What a blocked item cannot do</h2>
+<p>A blocked item cannot be right clicked, eaten, drunk, placed, shot or thrown, and a blocked weapon cannot land a hit:
+the hit is cancelled with the blocked item title, sound and message. A blocked <strong>elytra</strong> cannot be used to glide:
+the glide is cancelled when the player jumps in the air with it equipped. Players with the
+<code>zdct.bypass.restrictions</code> permission, and operators when <code>bypass-op.enabled</code> is true, are never blocked.</p>
+
+<h2>Feedback</h2>
+<p>Every blocked action answers with a <strong>title</strong>
+(<code>blocked-item-title</code> / <code>blocked-item-subtitle</code> in messages.yml), a
+<strong>chat message</strong> with the item name
+(<code>blocked-item-message</code>) and the <code>sounds.blocked-item</code> sound. Feedback
+is throttled to one answer per second and a half per player, so spam clicking a blocked
+sword does not flood the screen.</p>
+
+<h2>Managing the list</h2>
+<ul>
+<li>Delete an item to allow it again: a missing item is simply allowed. Items that exist only in newer versions (like the mace) are ignored by older servers.</li>
+<li>Names your Minecraft version does not know are ignored silently, so the same file works
+from 1.16.5 to the latest release. The validator never complains about them.</li>
+<li>Toggle the whole system live with the blocked-items switch in the Additional Settings
+menu (<code>[toggleflag] blocked-items</code>) or with <code>enabled: false</code> at the
+top of the file.</li>
+</ul>
+
+<div class="callout">
+Typical uses: block golden apples and enchanted golden apples for balanced fights, block
+totems for 1.8 style duels, block elytra and ender pearls to keep fights on the ground, or
+block shields for no-shield PvP. Combine with the combat flags for full control.
+</div>
+
+</main>
+<script src="../js/main.js"></script>
+</body>
+</html>

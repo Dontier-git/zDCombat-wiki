@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>config.yml - zDCombat Wiki</title>
+<meta name="description" content="Primary configuration reference.">
+<link rel="stylesheet" href="../css/style.css">
+<script>const WIKI_VERSION = "1.0.0";</script>
+</head>
+<body>
+<main>
+<h1>config.yml</h1>
+
+<p>Everything below lives in <code>config.yml</code> with a comment above every single
+option. This page is the summary; the file itself is the source of truth. After any edit,
+run <code>/zdct reload</code>. Changes made from the menus edit only the line of the option that changed, so your comments,
+blank lines and layout are never touched. If the file has an error, nothing is written and
+<code>/zdct reload</code> reports the exact line.</p>
+
+<h2>Sections</h2>
+<table>
+<tr><td><code>prefix</code></td><td><code>combat</code>, <code>bounty</code> and <code>death</code> prefixes.</td></tr>
+<tr><td><code>pvp</code></td><td>Global PvP master switch and starting combat mode.</td></tr>
+<tr><td><code>pvp-modes</code></td><td>Every combat mode: attack speed, sweep, hit delay and knockback. Add your own blocks to create new modes. The EXACT 1.8 knockback is <code>horizontal: 0.4, vertical: 0.4, sprint-extra: 0.5</code> (the <code>spam</code> mode ships with those values; <code>semispam</code> ships slightly lower at 0.36/0.36/0.45).</td></tr>
+<tr><td><code>bounty</code></td><td><code>announce-sound</code>: the global sound every player hears when a price is placed on a head (SOUND-volume-pitch, empty disables it).</td></tr>
+<tr><td><code>menus</code></td><td>Per-menu on/off switches: <code>killeffects</code>, <code>killsounds</code>, <code>playermenu</code>, <code>adminmenu</code>, <code>bounties</code>, <code>tops</code>, <code>flags</code>, <code>pvpsettings</code>, <code>pvpmode</code> (all default <code>true</code>). Disabled menus cannot be opened by command, button or <code>[opengui]</code>.</td></tr>
+<tr><td><code>discord</code></td><td>Master switch for the webhook integration. The texts themselves live in <code>discord.yml</code>.</td></tr>
+<tr><td><code>combat-tag</code></td><td>Includes <code>remove-tag-after-kill</code> (true by default): the killer is freed from combat as soon as the kill lands; set it to false to keep him tagged for the remaining duration.</td></tr><tr><td><code>combat-tag</code></td><td>Tag duration, extend on hit, <code>tag-on-projectile</code> (arrows and other projectiles also tag), end invulnerability, action bar (with the end of combat message: <code>exit-message</code> and <code>exit-message-seconds</code>), boss bar, logout punishment and the command-blocking rules (whitelist mode, total mode, always-allowed).</td></tr>
+<tr><td><code>new-player-protection</code></td><td>Duration, break on attack, countdown boss bar and expiry title/message/sound.</td></tr>
+<tr><td><code>target-cooldown</code></td><td>Same-target and any-target kill credit cooldowns.</td></tr>
+<tr><td><code>anti-kill-abuse</code></td><td>Repeated-kill warning with its console command.</td></tr>
+<tr><td><code>loot-protection</code></td><td>Drop ownership window after a PvP death.</td></tr>
+<tr><td><code>KillRewards</code></td><td>THE ONE kill reward system. <code>enable: true/false</code> (default true), then a <code>rewards:</code> list where each entry carries <code>kills</code> (an interval: <code>1</code> pays on EVERY kill, <code>5</code> pays every time the killer reaches a multiple of 5), <code>reward</code> (console commands; <code>%player%</code> or <code>{player}</code>, plus <code>{kills}</code> and <code>{interval}</code>) and an optional <code>message</code> shown to the killer. A fresh config ships with one entry: <code>eco give %player% 50</code>. It always pays by itself and is independent from the click-to-claim milestones of the kill rewards menu (<code>menus/kill_rewards.yml</code>). Real money needs an economy plugin (Vault + EssentialsX or similar).</td></tr>
+<tr><td><code>streak-display</code></td><td>How the <code>{streak}</code> variable looks everywhere: <code>emoji</code> (default the fire emoji) and <code>color</code> (default a warm orange <code>&amp;#FF9D45</code>) render &ldquo;emoji + colored number&rdquo; in menus, HUD, messages and <code>%zdct_streak%</code>. <code>{streak_number}</code> stays the plain count.</td></tr>
+<tr><td><code>bounties</code></td><td><code>enable: true/false</code> (default true): false turns the <code>/bounty</code> commands, the bounty board and the payouts ALL off at once. <code>min-amount</code> (1000) and <code>require-money</code>: when true the placer must HAVE the money and it is withdrawn the moment the bounty is placed (Vault; every Vault economy works &mdash; Essentials, CMI, ...), never charged twice. <code>payment.mode</code>: <code>commands</code> (default) runs console commands such as <code>eco give {killer} {amount}</code> so the ECONOMY PLUGIN itself prints its message and any reward (money or not) works, or <code>vault</code> for a silent API deposit. The plugin's own claim message congratulates the killer and never talks about money. Managed with <code>/bounty add|edit|delete|list</code>; duplicates per player are rejected.</td></tr>
+<tr><td><code>item-cooldowns</code></td><td>Pearl and apple cooldowns (golden and enchanted golden apples default to 5 seconds). The global <code>only-in-combat</code> decides always vs combat-only, and every item can override it with its own <code>only-in-combat</code>: <code>true</code> = cooldown only while tagged, <code>false</code> = cooldown at all times.</td></tr>
+<tr><td><code>kill-effects</code> / <code>kill-sounds</code></td><td>Enable each cosmetic system; <code>default-effect</code> and <code>default-sound</code> pick the automatic id for players without a selection (both <code>none</code>).</td></tr>
+<tr><td><code>drop-command</code></td><td>Require a command to drop items, with a custom name.</td></tr>
+<tr><td><code>discord</code></td><td>Master switch for webhook notifications.</td></tr>
+<tr><td><code>hud</code></td><td>Combat-only sidebar with configurable title and lines.</td></tr>
+<tr><td><code>worlds</code></td><td>Default PvP state and disabled world list.</td></tr>
+<tr><td><code>knockback</code></td><td>Custom PvP knockback with horizontal, vertical and sprint-extra values per combat mode.</td></tr>
+<tr><td><code>deathmessages</code></td><td><code>force-broadcast</code>: take death messages away from Minecraft and other plugins.</td></tr>
+<tr><td><code>blocked-items</code></td><td><code>scope</code>: whether blocked_items.yml applies only in combat or everywhere.</td></tr>
+<tr><td><code>protected-zones</code></td><td>Block tagged players from entering PvP-protected WorldGuard regions: <code>enabled</code>, <code>block-entry</code> (true, master switch for the blocking + pearl/chorus checks + expulsion), <code>wall.enabled</code> (true, the visible wall) and <code>wall.material</code> (RED_STAINED_GLASS, full solid blocks only; plain color names like <code>red</code> also work). The wall is drawn at combat start following the exact region border (straight, never curved), covers deep underground (<code>wall.protect-below</code>, depth <code>wall.depth</code>, <code>wall.height-above</code>, <code>wall.radius</code>, <code>wall.max-blocks</code>) and never disappears until the combat ends. Only the tagged player sees it: it is drawn client-side, the real world is never modified, it STANDS ON the terrain (never replaces the visible ground block) and it is drawn as one solid, hole-free stretch of the border around the tagged player; digging down makes the underground part follow him. It never flickers: punch and click are cancelled without crack marks (the crystal re-sends itself the same instant, so it never even looks broken) and the wall re-sends itself after every action, on chunk reloads and every second. The step INTO the zone is cancelled the moment it is requested, so a tagged player cannot cross the border even for one tick. With <code>pushback.enabled</code> (default false) a tagged player who touches the border is pushed backwards, away from the region surface (<code>pushback.horizontal</code> 0.5, <code>pushback.vertical</code> 0.35 — strong values work): <code>wall.enabled: false</code> + <code>pushback.enabled: true</code> = zones with no crystal, only the push.</td></tr>
+<tr><td><code>bypass-op</code></td><td><code>enabled</code> (false by default): when true, every op and every player with <code>zdct.bypass-op</code> can do everything while tagged.</td></tr>
+<tr><td><code>sounds</code></td><td>The ONLY sound section, and the LAST section of the file: every sound of every system lives here (tag, menus, bounties including <code>bounty-announce</code>, ...). See the Sounds page.</td></tr>
+<tr><td><code>flags</code></td><td>Lives in <a href="flags.html">flags.yml</a>, one file for all 128 flags.</td></tr>
+</table>
+
+<h2>Enable switches</h2>
+<p>Every system section carries its own <code>enabled: true/false</code>. Setting it to
+false disables the whole feature no matter what the flags say, and the Additional Settings
+menu writes to these exact keys.</p>
+
+</main>
+<script src="../js/main.js"></script>
+</body>
+</html>

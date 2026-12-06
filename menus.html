@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menu System - zDCombat Wiki</title>
+<meta name="description" content="Menus, flags, toggles, actions and dynamic boards.">
+<link rel="stylesheet" href="../css/style.css">
+<script>const WIKI_VERSION = "1.0.0";</script>
+</head>
+<body>
+<main>
+<h1>Menu System</h1>
+
+<p>Menus are plain yml files in <code>plugins/zDCombat/menus/</code>. The plugin loads every
+<code>.yml</code> it finds there (subfolders included), so a new menu is just a new file with
+<code>title</code>, <code>rows</code>, <code>permission</code>, <code>open_commands</code> and an
+<code>items</code> section. The admin menus (admin_menu, pvp_mode, additional_settings and every
+flags_* page) live in the <code>menus/admin/</code> subfolder; the player menus (player_menu,
+bounties, tops) stay in the root, and the three paged menus have their own folder:
+<code>kill_rewards/</code> (3 pages), <code>kill_effects/</code> (5 pages) and <code>kill_sounds/</code> (2 pages).</p>
+
+<h2>Opening menus: open_commands</h2>
+<p>Every menu has an <code>open_commands</code> list with the commands that open it. The plugin
+registers each name as a real command (with tab completion and the menu permission), so you can
+choose exactly how players reach every menu. For the paged menus the option is written in
+<code>page_1.yml</code> of the folder.</p>
+<pre><code>open_commands:
+  - pmenu
+  - playermenu
+  - mymenu</code></pre>
+<ul>
+<li>Use <code>open_commands: []</code> for a menu that must not have a command. It can still be opened by a
+<code>[opengui]</code> button of another menu, but never by typing a command.</li>
+<li>Names are written without the slash, with letters, numbers, <code>_</code> and <code>-</code>. A name can belong to
+only one menu; the validator reports duplicates with the exact line.</li>
+<li>There is no <code>/zdct menu</code>: a menu cannot be opened by its file name, only by its own commands.</li>
+<li>The older <code>open_command</code> and <code>open_command_aliases</code> options still load but the validator warns
+and asks you to move to <code>open_commands</code>.</li>
+</ul>
+
+<h2>The two main menus</h2>
+<table>
+<thead><tr><th>Menu</th><th>Opened with</th><th>Permission</th><th>Content</th></tr></thead>
+<tbody>
+<tr><td><code>player_menu.yml</code></td><td><code>/pmenu</code>, <code>/playermenu</code>, <code>/mymenu</code></td><td><code>zdct.menu</code></td><td>Only player options: my PvP, keep my items, combat title, my stats, kill effects, kill sounds, kill rewards, tops and bounties.</td></tr>
+<tr><td><code>admin_menu.yml</code></td><td><code>/amenu</code>, <code>/adminmenu</code>, <code>/zdcadmin</code></td><td><code>zdct.menu.admin</code></td><td>Global PvP, <strong>PvP only for me</strong>, my keep items and combat title, keep inventory, combat mode, blocked items, command whitelist, the seven main systems, and buttons to the systems menu, the flags, the default kill effect and the Default Kill Sound picker (slot 31).</td></tr>
+</tbody></table>
+<p>Without <code>zdct.menu.admin</code>, the settings menu commands open the player menu instead.</p>
+
+<h2>Every bundled menu</h2>
+<table>
+<thead><tr><th>File</th><th>Permission</th><th>Content</th></tr></thead>
+<tbody>
+<tr><td><code>additional_settings.yml</code></td><td><code>zdct.menu.admin</code></td><td>Systems: kill rewards, bounties, loot protection, item cooldowns, kill effects, kill sounds, drop command, Discord, HUD, protection boss bar.</td></tr>
+<tr><td><code>flags_hub.yml</code></td><td><code>zdct.menu.admin</code></td><td>The 13 flag categories.</td></tr>
+<tr><td><code>flags_&lt;category&gt;.yml</code> (13 files)</td><td><code>zdct.menu.admin</code></td><td>Every flag of one category with its description and a switch.</td></tr>
+<tr><td><code>pvp_mode.yml</code></td><td><code>zdct.menu.admin</code></td><td>Select the global combat mode.</td></tr>
+<tr><td><code>tops.yml</code></td><td><code>zdct.menu</code></td><td>Live leaderboard with the heads of the players that hold each rank. Each player appears once: if the same name has stats under two player ids (for example before and after changing the server's online mode), only the record with the most kills or deaths is listed.</td></tr>
+<tr><td><code>bounties.yml</code></td><td><code>zdct.menu</code></td><td>Live bounty board.</td></tr>
+<tr><td><code>kill_rewards/</code> (3 pages)</td><td><code>zdct.menu</code></td><td>The kill rewards menu: 84 milestone rewards claimed with a click (see below).</td></tr>
+<tr><td><code>kill_effects/</code> (5 pages), <code>kill_sounds/</code> (2 pages)</td><td><code>zdct.menu.killeffects</code>, <code>zdct.menu.killsounds</code></td><td>The kill effect picker (140 particle effects) and the kill sound picker (56 sounds).</td></tr>
+</tbody></table>
+
+<h3>Flag categories</h3>
+<table>
+<thead><tr><th>File</th><th>Category</th><th>Flags</th></tr></thead>
+<tbody>
+<tr><td><code>flags_movement.yml</code></td><td>Movement</td><td>11</td></tr>
+<tr><td><code>flags_commands.yml</code></td><td>Commands & Teleport</td><td>16</td></tr>
+<tr><td><code>flags_world_interaction.yml</code></td><td>World Interaction</td><td>38</td></tr>
+<tr><td><code>flags_items.yml</code></td><td>Items</td><td>23</td></tr>
+<tr><td><code>flags_zones.yml</code></td><td>Zones & Regions</td><td>2</td></tr>
+<tr><td><code>flags_teams.yml</code></td><td>Teams & Friendly Fire</td><td>4</td></tr>
+<tr><td><code>flags_punishment.yml</code></td><td>Combat Logout</td><td>5</td></tr>
+<tr><td><code>flags_protection.yml</code></td><td>Protection</td><td>4</td></tr>
+<tr><td><code>flags_death_respawn.yml</code></td><td>Death & Respawn</td><td>7</td></tr>
+<tr><td><code>flags_display.yml</code></td><td>Sounds & Display</td><td>7</td></tr>
+<tr><td><code>flags_anti_abuse.yml</code></td><td>Anti Abuse</td><td>4</td></tr>
+<tr><td><code>flags_rewards.yml</code></td><td>Rewards</td><td>1</td></tr>
+<tr><td><code>flags_system.yml</code></td><td>System</td><td>6</td></tr>
+</tbody></table>
+
+<div class="callout ok">
+<strong>Live refresh.</strong> Clicking a switch re-renders the open menu in place on the next
+tick: the status text of that item, and of every other item that shows the same state, changes
+without closing and reopening anything. Two admins looking at the same menu both see the
+change, and a state changed by a command (<code>/zdct pvp off</code>, <code>/zdct mode ...</code>)
+refreshes the open menus too. Only the slots that changed are touched, so nothing flickers.
+</div>
+
+<h2>Kill rewards menu (menus/kill_rewards/)</h2>
+<p>The kill rewards menu has three pages (<code>page_1.yml</code>, <code>page_2.yml</code>, <code>page_3.yml</code>)
+with 28 rewards each, from 1 kill up to 50000 kills, and every reward is a little better than the
+previous one. A reward needs a number of total kills (the vanilla player kill statistic) and is claimed with a click
+once the player reaches it. The title shows the page (<code>{page}/{totalpages}</code>), the
+nether star in the top row shows the overall progress, and the arrows move between pages.</p>
+<div class="callout">
+This menu is <strong>independent from the <code>KillRewards:</code> section of config.yml</strong>.
+The config section pays by itself on every N kills (an interval, no click needed); the menu
+lists milestones that the player claims once. Use either one, or both.
+</div>
+<p>Claims are stored in <code>data/killrewards.yml</code>, so a reward can never be claimed twice,
+not even after a restart. Rewards that include money need an economy plugin (Vault): without one
+the click is refused and the reward stays available.</p>
+
+<h3>The three states</h3>
+<p>At the top of <code>page_1.yml</code> the <code>states:</code> group defines how a reward looks in each
+state: <strong>locked</strong> (not enough kills), <strong>available</strong> (ready to claim, click it)
+and <strong>claimed</strong>. Every state has its own <code>material</code> (a head with a texture works too:
+<code>material: PLAYER_HEAD</code> plus <code>head-texture</code> or <code>head-owner</code>),
+<code>name</code>, <code>glow</code> and <code>lore</code>. Pages 2 and 3 use the states of page 1 unless they define their own
+<code>states:</code> group. Locked shows what the reward will give, available shows what the player will receive
+when clicking, and claimed shows what was received and how many kills it cost.</p>
+<pre><code>states:
+  locked:
+    material: RED_STAINED_GLASS_PANE
+    name: '&amp;#FF9AA2{name}'
+    lore:
+    - '&amp;8Reward | {name_plain}'
+    - ''
+    - '{description}'
+    - '  &amp;8| &amp;#A6A6B0Required kills: &amp;#F5F5F5{required}'
+    - '  &amp;8[{bar}&amp;8] &amp;#F5F5F5{percent}%'
+    - '{rewards}'
+    - '&amp;#FF9AA2✘ Locked &amp;8- &amp;#A6A6B0{missing} more kills needed'</code></pre>
+<table>
+<thead><tr><th>Variable</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>{description}</code></td><td>The lines of the reward's own <code>lore</code>. A line that contains it is written once per lore line and removed when the reward has no lore.</td></tr>
+<tr><td><code>{rewards}</code></td><td>The lines of the reward's <code>rewards_lore</code> (or an automatic list built from its rewards when you do not write one).</td></tr>
+<tr><td><code>{name}</code>, <code>{name_plain}</code></td><td>The reward name with and without colors.</td></tr>
+<tr><td><code>{required}</code>, <code>{kills}</code>, <code>{missing}</code>, <code>{progress}</code>, <code>{percent}</code></td><td>Kills needed, kills of the player, kills still missing, capped progress and percentage.</td></tr>
+<tr><td><code>{bar}</code></td><td>The progress bar. Write it between brackets as in the bundled lore. Configured with <code>progress-bar</code> (length, symbol, filled and empty color).</td></tr>
+<tr><td><code>{claimed}</code>, <code>{total}</code>, <code>{available}</code>, <code>{page}</code>, <code>{totalpages}</code></td><td>Totals of the player and the page numbers.</td></tr>
+</tbody></table>
+
+<h3>One reward</h3>
+<pre><code>rewards:
+  recruit:
+    slot: 10
+    amount: 1
+    kills: 1
+    name: 'Recruit'
+    lore:
+    - '  &amp;8| &amp;#A6A6B0Your journey into combat begins.'
+    rewards_lore:
+    - '  &amp;8| &amp;#FFE28A$100'
+    - '  &amp;8| &amp;#A6A6B016x Bread'
+    rewards:
+      money: 100
+      item:
+      - BREAD x16
+      console_command:
+      - effect give %player% minecraft:strength 300 1
+      player_command: []</code></pre>
+<table>
+<thead><tr><th>Option</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>slot</code>, <code>amount</code>, <code>kills</code></td><td>Position in the page, stack size shown on the item and total kills needed.</td></tr>
+<tr><td><code>material</code> (optional)</td><td>Replaces the material of the three states for this reward only.</td></tr>
+<tr><td><code>name</code>, <code>lore</code></td><td>The name and the lines used by <code>{description}</code>.</td></tr>
+<tr><td><code>rewards_lore</code></td><td>The formatted lines used by <code>{rewards}</code>. Optional.</td></tr>
+<tr><td><code>rewards.money</code>, <code>rewards.item</code></td><td>Money through Vault and items as <code>MATERIAL</code> or <code>MATERIAL x amount</code>. What does not fit in the inventory is dropped at the player's feet.</td></tr>
+<tr><td><code>rewards.console_command</code>, <code>rewards.player_command</code></td><td>Commands run by the console or by the player. <code>%player%</code>, <code>{player}</code> and <code>{kills}</code> are replaced.</td></tr>
+<tr><td><code>states</code> (optional)</td><td>Your own <code>locked</code>, <code>available</code> and <code>claimed</code> items for this reward, with the same options as the global ones.</td></tr>
+</tbody></table>
+<p>The reward ids (<code>recruit</code>, ...) must be unique across the three pages because the claims are saved by id.
+The sounds of the menu are <code>killreward-claim</code> and <code>killreward-error</code> under <code>sounds:</code> in
+config.yml, its texts are the <code>killreward-*</code> keys of messages.yml, and it can be turned off with
+<code>menus.killreward: false</code>.</p>
+
+<h2>Several slots with one option</h2>
+<p>Items, decoration and buttons accept <code>slots</code> to place the same item in many slots at once, like
+DeluxeMenus. A value can be a number, a range <code>0-8</code>, a comma list or a yaml list, and they can be mixed:</p>
+<pre><code>decor:
+  border:
+    slots: '1-3,5-7,9,17,18,26,27,35,36,44,46-48,50-52'
+    material: GRAY_STAINED_GLASS_PANE
+    name: ' '
+  corners:
+    slots: [0, 8, 45, 53]
+    material: END_CRYSTAL
+    name: ' '</code></pre>
+<p><code>slot: 10</code> still works for a single slot. Decoration only fills slots that nothing else uses, so
+the corner crystals at 45 and 53 appear when a page has no previous or next button.</p>
+
+<h2>Item style</h2>
+<p>All the bundled menus follow one style, always with hex colors and without bold:</p>
+<pre><code>name: '&amp;#FF9AA2Close ✘'
+lore:
+- '&amp;8Button | Close'
+- ''
+- '  &amp;8| &amp;#A6A6B0Closes this menu.'
+- ''
+- '&amp;#FFE28A➤ Click to close'</code></pre>
+<p>The first line names the kind of item (<code>Button</code>, <code>Flag</code>, <code>Info</code>, <code>Reward</code>) in <code>&amp;8</code>,
+information lines are indented by two spaces and start with a <code>&amp;8|</code>, blank lines separate the blocks, and the last line is the colored action hint. The palette is
+<code>&amp;8</code> (dark gray) for the header and the <code>|</code> marks, <code>&amp;#A6A6B0</code> for text, <code>&amp;#F5F5F5</code> for values,
+<code>&amp;#FFD8A8</code> for titles, <code>&amp;#FFE28A</code> for actions, <code>&amp;#A8E6A3</code> for success and
+<code>&amp;#FF9AA2</code> for errors. Symbols that work well: ✘ ✔ ➤ ► ◄ ✦ ● ⚠ ✎ ☠.</p>
+
+<h2>Menus on/off</h2>
+<p>Every menu can be disabled from config.yml under <code>menus:</code>
+(<code>killreward</code>, <code>killeffects</code>, <code>killsounds</code>,
+<code>playermenu</code>, <code>adminmenu</code>, <code>bounties</code>,
+<code>tops</code>, <code>flags</code>, <code>pvpsettings</code>,
+<code>pvpmode</code> — all default <code>true</code>). A disabled menu cannot be
+opened by command, by button or by <code>[opengui]</code>. Deleting a menu file from
+<code>plugins/zDCombat/menus/</code> restores the bundled default on the next start.</p>
+<h2>Decoration and buttons in paged menus</h2>
+<p>Every page of the paged menus accepts <code>decor:</code> groups with <code>slots</code>, <code>material</code>,
+<code>name</code>, <code>lore</code> and <code>glow</code>, and a <code>navigation:</code> group where
+<code>previous</code>, <code>next</code>, <code>back</code> (and <code>clear</code>, <code>clear-empty</code>,
+<code>clear-default</code> in effect and sound menus) can change slot, material, name and lore. Their lore can use
+<code>{page}</code>, <code>{totalpages}</code>, <code>{previous_page}</code> and <code>{next_page}</code>. Decoration only fills
+slots no reward, effect or button uses, so it can never cover a clickable item. The decoration items are named with
+a blank name, change <code>name</code> if you want text there.</p>
+
+<h2>Your files are never overwritten</h2>
+<p>This version redesigned the menus. The first time it starts, the old <code>menus/</code>
+folder is <strong>moved</strong> (not deleted) to <code>menus_backup_&lt;timestamp&gt;/</code> and
+the new menus are created; a marker file <code>menus.version</code> next to config.yml remembers
+it was done, so the menus folder stays clean.
+After that the plugin only creates a menu file that is missing and never rewrites one you
+edited. To get the original of a menu back, delete that one file and restart.</p>
+<p><strong>No hidden marker files.</strong> Older builds kept a blank
+<code>.installed</code> file inside the menus folder; it is gone now. The folder only
+contains readable <code>.yml</code> menus, deleting one simply restores the bundled
+default on the next start, and the version upgrade described above still replaces
+outdated bundled pages.</p>
+<p><strong>Versioned auto-upgrade.</strong> Bundled pages can carry a top-level
+<code>version:</code> number. On every start the plugin compares it with the file on
+disk: when the file has an OLDER version (or none), it is replaced with the new
+bundled page, <strong>after saving your previous file</strong> in
+<code>plugins/zDCombat/backups/menus/&lt;date&gt;/</code>, and the console tells you where the copy is.
+A file with the same version or a newer one is left alone, because that may be your own edit.
+<strong>A file that is not valid yaml is never replaced</strong>: the validator reports its exact
+line and column and nothing on disk is touched, so you can fix it and reload.</p>
+<p> Every
+decoration item is a normal menu item: you can change its <code>slot</code>, rewrite it or
+delete it; an item with <code>keep-empty: true</code> reserves its slot as truly empty so the
+gray filler does not paint over it.</p>
+
+<h2>Effect icons</h2>
+<p>Effects use plain Minecraft items, never player heads, and every effect of a type has its own
+item: the 128 kill effects use 128 different items and the 12 kill sounds another 12, chosen
+by theme (fire effects use blaze powder, lava bucket and so on). Heads were removed because
+their textures do not load for every client.</p>
+
+<h2>Toggle buttons</h2>
+<p>A switch is an item with <code>status-source</code> and a <code>[toggleflag]</code> action.
+The text <code>{status}</code> in its name or lore becomes Enabled or Disabled and is
+refreshed automatically.</p>
+<pre><code>global_pvp:
+  slot: 4
+  material: DIAMOND_SWORD
+  name: "&amp;#FFD8A8Global PvP"
+  status-source: "global-pvp"
+  lore:
+    - "&amp;#FFD8A8Status: {status}"
+  click_commands:
+    - "[sound] UI_BUTTON_CLICK-1-1"
+    - "[toggleflag] global-pvp"</code></pre>
+<p>Valid keys for <code>status-source</code> and <code>[toggleflag]</code>:</p>
+<table>
+<tr><td><code>global-pvp</code>, <code>keep-inventory</code></td><td>Server-wide PvP and keep inventory.</td></tr>
+<tr><td><code>personal-pvp</code>, <code>personal-keep-inventory</code>, <code>personal-combat-title</code></td><td>The player's own switches. The first two are locked while the player is tagged.</td></tr>
+<tr><td><code>blocked-items</code>, <code>command-whitelist-mode</code></td><td>Blocked items list and command whitelist mode.</td></tr>
+<tr><td><code>mode:SPAM</code>, <code>mode:COOLDOWN</code>, <code>mode:SEMISPAM</code>, <code>mode:TRIGGER</code></td><td>Select or show a combat mode.</td></tr>
+<tr><td>a section name</td><td><code>combat-tag</code>, <code>actionbar</code>, <code>bossbar</code>, <code>combat-logout</code>, <code>new-player-protection</code>, <code>protection-bossbar</code>, <code>target-cooldown</code>, <code>anti-kill-abuse</code>, <code>loot-protection</code>, <code>KillRewards</code>, <code>bounties</code> (writes <code>enable</code>), <code>item-cooldowns</code>, <code>kill-effects</code>, <code>kill-sounds</code>, <code>drop-command</code>, <code>discord</code>, <code>hud</code>.</td></tr>
+<tr><td>a flag key</td><td>Any of the 128 keys of <a href="flags.html">flags.yml</a>.</td></tr>
+</table>
+<p>Every switch changes only its own line of <code>config.yml</code> or <code>flags.yml</code>. Comments,
+blank lines and ordering stay exactly as you wrote them.</p>
+
+<h2>Actions</h2>
+<table>
+<tr><td><code>[message] text</code></td><td>Message to the clicker.</td></tr>
+<tr><td><code>[broadcast] text</code></td><td>Message to everyone.</td></tr>
+<tr><td><code>[console] command</code></td><td>Runs a command as console.</td></tr>
+<tr><td><code>[player] command</code></td><td>Runs a command as the clicker.</td></tr>
+<tr><td><code>[sound] NAME-volume-pitch</code></td><td>Plays a sound to the clicker.</td></tr>
+<tr><td><code>[close]</code></td><td>Closes the menu.</td></tr>
+<tr><td><code>[opengui] id</code></td><td>Opens another menu. <code>kill_effects@default</code> and <code>kill_sounds@default</code> open the default kill effect and kill sound pickers.</td></tr>
+<tr><td><code>[toggleflag] key</code></td><td>Flips the setting named by the key and saves it.</td></tr>
+<tr><td><code>[cleareffect] kill|sound</code></td><td>Clears the clicker's selected kill effect or kill sound.</td></tr>
+</table>
+<p>Use <code>click_commands</code> for every click, or <code>left_click_commands</code>,
+<code>right_click_commands</code> and <code>shift_click_commands</code> for specific ones.
+Menu clicks closer than 120 ms on the same slot are ignored so a switch cannot flip twice.</p>
+
+<h2>Item options</h2>
+<table>
+<tr><td><code>slot</code></td><td>Inventory slot, 0 based. Must exist in the menu's <code>rows</code>; two items cannot share a slot.</td></tr>
+<tr><td><code>fill-empty</code></td><td>Fills every empty slot with this item. The top-level <code>filler:</code> section works the same way.</td></tr>
+<tr><td><code>material</code></td><td>Vanilla material name.</td></tr>
+<tr><td><code>head-owner</code> / <code>head-texture</code></td><td>Optional player head skin (used by the tops).</td></tr>
+<tr><td><code>name</code> / <code>lore</code></td><td>Display text with placeholders and colors.</td></tr>
+<tr><td><code>glow</code></td><td>Enchant shimmer.</td></tr>
+<tr><td><code>permission</code></td><td>Hides the item from players without the node.</td></tr>
+<tr><td><code>status-source</code></td><td>Setting that provides <code>{status}</code>.</td></tr>
+</table>
+
+<h2>default-lore</h2>
+<p>A menu can declare <code>default-lore:</code>. Items without their own <code>lore</code>
+inherit it, with <code>{name}</code> replaced by the item name.</p>
+
+<h2>Dynamic blocks and tops</h2>
+<p>A <code>dynamic:</code> block fills slots with live entries. <code>type: tops</code> with
+<code>field: kills|deaths|streaks|bounties</code> renders a leaderboard and
+<code>type: bounties</code> the current bounties. <code>slots</code> lists the exact slot of every
+position; while nobody holds a position, <code>empty-item</code> is shown.
+Placeholders: <code>{entry_position}</code>, <code>{entry_name}</code>, <code>{entry_value}</code>.</p>
+<pre><code>dynamic:
+  type: tops
+  field: kills
+  slots: [4, 11, 12, 13, 14, 15, 20, 21, 22, 23]
+  item:
+    material: PLAYER_HEAD
+    head-owner: "{entry_name}"
+    name: "&amp;#FFD8A8&amp;l#{entry_position} &amp;#F5F5F5{entry_name}"
+  empty-item:
+    material: BARRIER
+    name: "&amp;#8A8A93#{entry_position} - Nobody yet"</code></pre>
+
+</main>
+<script src="../js/main.js"></script>
+</body>
+</html>

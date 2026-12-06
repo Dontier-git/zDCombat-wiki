@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flags - zDCombat Wiki</title>
+<meta name="description" content="All 128 combat flags of flags.yml, each one with its description.">
+<link rel="stylesheet" href="../css/style.css">
+<script>const WIKI_VERSION = "1.0.0";</script>
+</head>
+<body>
+<main>
+<h1>Flags</h1>
+
+<p>flags.yml holds the <strong>128 combat flags</strong>: independent switches that decide
+what a tagged player can and cannot do, plus the global behaviours of the plugin (menu
+sounds, Discord, PlaceholderAPI, bypass rules). Every value is
+<code>true</code> (active) or <code>false</code> (inactive), each one is explained by a
+comment in the file itself, and every one can be flipped live from the settings menu flags pages
+(or by editing the file and running <code>/zdct reload</code>). Operators can ignore the restriction flags while
+<code>op-bypass-all</code> is on, and players with <code>zdct.bypass.restrictions</code>
+skip them too.</p>
+<h2>Movement (11)</h2>
+<p>Section <code>movement</code>. Menu: <code>flags_movement</code>.</p>
+<table><thead><tr><th>Key</th><th>Default</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>block-elytra-use</code></td><td>true</td><td>Stops a tagged player from gliding with an elytra.</td></tr>
+<tr><td><code>disable-flight-on-hit</code></td><td>true</td><td>Forces a flying player out of the air the moment they take damage in combat.</td></tr>
+<tr><td><code>block-ender-pearl</code></td><td>false</td><td>Stops tagged players from throwing ender pearls.</td></tr>
+<tr><td><code>block-chorus-fruit</code></td><td>true</td><td>Stops tagged players from eating chorus fruit to teleport away.</td></tr>
+<tr><td><code>block-riptide-trident</code></td><td>false</td><td>Stops tagged players from launching themselves with a riptide trident.</td></tr>
+<tr><td><code>block-horse-mount</code></td><td>false</td><td>Stops tagged players from mounting a horse, donkey or mule.</td></tr>
+<tr><td><code>block-boat-enter</code></td><td>false</td><td>Stops tagged players from entering a boat.</td></tr>
+<tr><td><code>block-minecart-enter</code></td><td>false</td><td>Stops tagged players from entering a minecart.</td></tr>
+<tr><td><code>block-sprint</code></td><td>false</td><td>Stops tagged players from sprinting, forcing them to fight at walking speed.</td></tr>
+<tr><td><code>block-all-mounts</code></td><td>false</td><td>Stops tagged players from mounting any creature or vehicle: horses, pigs, striders, camels, boats and minecarts.</td></tr>
+<tr><td><code>block-vehicle-exit</code></td><td>false</td><td>Stops tagged players from leaving the vehicle they are riding.</td></tr>
+</tbody></table>
+
+<h2>Commands &amp; Teleport (16)</h2>
+<p>Section <code>commands</code>. Menu: <code>flags_commands</code>.</p>
+<table><thead><tr><th>Key</th><th>Default</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>block-teleport-commands</code></td><td>true</td><td>Blocks /tp, /tpa and similar teleport commands while tagged.</td></tr>
+<tr><td><code>block-warp-commands</code></td><td>true</td><td>Blocks /warp while tagged.</td></tr>
+<tr><td><code>block-home-commands</code></td><td>true</td><td>Blocks /home and /sethome while tagged.</td></tr>
+<tr><td><code>block-spawn-command</code></td><td>true</td><td>Blocks /spawn while tagged.</td></tr>
+<tr><td><code>block-custom-command-list</code></td><td>true</td><td>Blocks every command listed under combat-tag.command-blocking.blocked-commands.</td></tr>
+<tr><td><code>block-enderchest-commands</code></td><td>false</td><td>Blocks /enderchest and /ec while tagged, stopping players from reaching their ender chest inventory.</td></tr>
+<tr><td><code>block-kit-commands</code></td><td>false</td><td>Blocks /kit and /kits while tagged, stopping players from refilling their supplies mid fight.</td></tr>
+<tr><td><code>block-repair-commands</code></td><td>false</td><td>Blocks /repair and /fix while tagged, so broken gear stays broken during the fight.</td></tr>
+<tr><td><code>block-fly-commands</code></td><td>false</td><td>Blocks /fly and /flight while tagged, so nobody toggles flight mid combat.</td></tr>
+<tr><td><code>block-heal-commands</code></td><td>false</td><td>Blocks /heal and /h while tagged.</td></tr>
+<tr><td><code>block-feed-commands</code></td><td>false</td><td>Blocks /feed while tagged.</td></tr>
+<tr><td><code>block-rtp-commands</code></td><td>false</td><td>Blocks /rtp, /wild and similar random teleport commands while tagged.</td></tr>
+<tr><td><code>block-back-command</code></td><td>false</td><td>Blocks /back and /return while tagged, so players cannot teleport back into or out of a fight.</td></tr>
+<tr><td><code>block-spectate-commands</code></td><td>false</td><td>Blocks /spectate and /spec while tagged.</td></tr>
+<tr><td><code>block-vanish-commands</code></td><td>false</td><td>Blocks /vanish and /v while tagged, so nobody disappears mid fight.</td></tr>
+<tr><td><code>block-gamemode-commands</code></td><td>false</td><td>Blocks /gamemode, /gm and the shortcuts (/gmc, /gms...) while tagged.</td></tr>
+</tbody></table>
+
+<h2>World Interaction (38)</h2>
+<p>Section <code>world-interaction</code>. Menu: <code>flags_world_interaction</code>.</p>
+<table><thead><tr><th>Key</th><th>Default</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>block-door-interact</code></td><td>false</td><td>Stops a tagged player from opening doors.</td></tr>
+<tr><td><code>block-trapdoor-interact</code></td><td>false</td><td>Stops a tagged player from opening trapdoors.</td></tr>
+<tr><td><code>block-fence-gate-interact</code></td><td>false</td><td>Stops a tagged player from opening fence gates.</td></tr>
+<tr><td><code>block-container-interact</code></td><td>false</td><td>Stops a tagged player from opening chests, barrels and similar containers.</td></tr>
+<tr><td><code>block-ender-chest-interact</code></td><td>false</td><td>Stops a tagged player from opening their ender chest block.</td></tr>
+<tr><td><code>block-shulker-box-interact</code></td><td>false</td><td>Stops a tagged player from opening a shulker box.</td></tr>
+<tr><td><code>block-button-lever-interact</code></td><td>false</td><td>Stops a tagged player from using buttons and levers.</td></tr>
+<tr><td><code>block-crafting-table-interact</code></td><td>false</td><td>Stops a tagged player from opening a crafting table.</td></tr>
+<tr><td><code>block-anvil-interact</code></td><td>true</td><td>Stops a tagged player from opening an anvil.</td></tr>
+<tr><td><code>block-enchanting-table-interact</code></td><td>true</td><td>Stops a tagged player from opening an enchanting table.</td></tr>
+<tr><td><code>block-villager-trade</code></td><td>true</td><td>Stops a tagged player from trading with villagers or wandering traders.</td></tr>
+<tr><td><code>block-item-frame-interact</code></td><td>false</td><td>Stops a tagged player from rotating or taking items from item frames.</td></tr>
+<tr><td><code>block-armor-stand-interact</code></td><td>false</td><td>Stops a tagged player from editing armor stands.</td></tr>
+<tr><td><code>block-bucket-use</code></td><td>false</td><td>Stops a tagged player from placing or filling buckets.</td></tr>
+<tr><td><code>block-all-interactions</code></td><td>true</td><td>Stops a tagged player from using ANY interaction: blocks, buttons, doors, containers, entities, everything right-click based.</td></tr>
+<tr><td><code>block-block-place</code></td><td>true</td><td>Stops a tagged player from placing blocks.</td></tr>
+<tr><td><code>block-block-break</code></td><td>true</td><td>Stops a tagged player from breaking blocks.</td></tr>
+<tr><td><code>block-bed-interact</code></td><td>false</td><td>Stops a tagged player from sleeping or setting their spawn on a bed.</td></tr>
+<tr><td><code>block-lectern-interact</code></td><td>false</td><td>Stops a tagged player from reading a lectern book.</td></tr>
+<tr><td><code>block-note-block-play</code></td><td>false</td><td>Stops a tagged player from clicking note blocks.</td></tr>
+<tr><td><code>block-jukebox-use</code></td><td>false</td><td>Stops a tagged player from inserting or ejecting discs from a jukebox.</td></tr>
+<tr><td><code>block-composter-use</code></td><td>false</td><td>Stops a tagged player from filling or emptying a composter.</td></tr>
+<tr><td><code>block-cauldron-use</code></td><td>false</td><td>Stops a tagged player from interacting with cauldrons and water cauldrons.</td></tr>
+<tr><td><code>block-beacon-use</code></td><td>false</td><td>Stops a tagged player from opening a beacon.</td></tr>
+<tr><td><code>block-bell-use</code></td><td>false</td><td>Stops a tagged player from ringing bells.</td></tr>
+<tr><td><code>block-campfire-use</code></td><td>false</td><td>Stops a tagged player from interacting with campfires and soul campfires.</td></tr>
+<tr><td><code>block-cartography-use</code></td><td>false</td><td>Stops a tagged player from opening a cartography table.</td></tr>
+<tr><td><code>block-loom-use</code></td><td>false</td><td>Stops a tagged player from opening a loom.</td></tr>
+<tr><td><code>block-stonecutter-use</code></td><td>false</td><td>Stops a tagged player from opening a stonecutter.</td></tr>
+<tr><td><code>block-grindstone-use</code></td><td>false</td><td>Stops a tagged player from opening a grindstone.</td></tr>
+<tr><td><code>block-smithing-use</code></td><td>false</td><td>Stops a tagged player from opening a smithing table.</td></tr>
+<tr><td><code>block-flower-pot-use</code></td><td>false</td><td>Stops a tagged player from planting or taking plants from flower pots.</td></tr>
+<tr><td><code>block-comparator-use</code></td><td>false</td><td>Stops a tagged player from rotating redstone comparators.</td></tr>
+<tr><td><code>block-repeater-use</code></td><td>false</td><td>Stops a tagged player from rotating redstone repeaters.</td></tr>
+<tr><td><code>block-daylight-detector-use</code></td><td>false</td><td>Stops a tagged player from toggling daylight detectors.</td></tr>
+<tr><td><code>block-dragon-egg-teleport</code></td><td>false</td><td>Stops a tagged player from touching the dragon egg, which would teleport it away.</td></tr>
+<tr><td><code>block-respawn-anchor-use</code></td><td>false</td><td>Stops a tagged player from charging or using a respawn anchor.</td></tr>
+<tr><td><code>block-sign-interact</code></td><td>false</td><td>Stops a tagged player from editing or interacting with signs.</td></tr>
+<tr><td><code>block-command-block-edit</code></td><td>true</td><td>Stops a tagged player from opening command blocks.</td></tr>
+</tbody></table>
+
+<h2>Items (23)</h2>
+<p>Section <code>items</code>. Menu: <code>flags_items</code>.</p>
+<table><thead><tr><th>Key</th><th>Default</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>block-item-drop</code></td><td>false</td><td>Stops a tagged player from dropping items with Q, independent of the /drop command feature.</td></tr>
+<tr><td><code>block-item-pickup</code></td><td>false</td><td>Stops a tagged player from picking up items from the ground.</td></tr>
+<tr><td><code>block-custom-inventory-open</code></td><td>false</td><td>Stops a tagged player from opening other plugins' custom inventory menus.</td></tr>
+<tr><td><code>block-totem-use</code></td><td>false</td><td>Stops a tagged player from equipping a totem of undying in their offhand.</td></tr>
+<tr><td><code>block-offhand-swap</code></td><td>false</td><td>Stops a tagged player from swapping items between their main and offhand slots.</td></tr>
+<tr><td><code>block-bow</code></td><td>false</td><td>Stops tagged players from shooting a bow.</td></tr>
+<tr><td><code>block-crossbow</code></td><td>false</td><td>Stops tagged players from shooting a crossbow.</td></tr>
+<tr><td><code>block-splash-potion</code></td><td>false</td><td>Stops tagged players from throwing splash potions.</td></tr>
+<tr><td><code>block-lingering-potion</code></td><td>false</td><td>Stops tagged players from throwing lingering potions.</td></tr>
+<tr><td><code>block-potion-drink</code></td><td>false</td><td>Stops tagged players from drinking regular potions.</td></tr>
+<tr><td><code>block-milk-drink</code></td><td>false</td><td>Stops tagged players from drinking milk, which would clear their potion effects.</td></tr>
+<tr><td><code>block-golden-apple</code></td><td>false</td><td>Stops tagged players from eating golden apples.</td></tr>
+<tr><td><code>block-enchanted-golden-apple</code></td><td>false</td><td>Stops tagged players from eating enchanted golden apples.</td></tr>
+<tr><td><code>block-experience-bottle</code></td><td>false</td><td>Stops tagged players from throwing experience bottles.</td></tr>
+<tr><td><code>block-snowball-throw</code></td><td>false</td><td>Stops tagged players from throwing snowballs.</td></tr>
+<tr><td><code>block-egg-throw</code></td><td>false</td><td>Stops tagged players from throwing eggs.</td></tr>
+<tr><td><code>block-fishing-rod-use</code></td><td>false</td><td>Stops tagged players from right clicking a fishing rod, which also disables grappling hook plugins.</td></tr>
+<tr><td><code>block-firework-launch</code></td><td>false</td><td>Stops tagged players from launching fireworks, including crossbow loaded ones.</td></tr>
+<tr><td><code>block-shield-use</code></td><td>false</td><td>Stops tagged players from raising a shield to block damage.</td></tr>
+<tr><td><code>block-book-edit</code></td><td>false</td><td>Stops tagged players from opening book and quill items to write or sign.</td></tr>
+<tr><td><code>block-armor-change</code></td><td>false</td><td>Stops tagged players from equipping or unequipping armor pieces.</td></tr>
+<tr><td><code>block-item-transfer</code></td><td>false</td><td>Stops tagged players from moving items around in their own inventory.</td></tr>
+<tr><td><code>block-all-items</code></td><td>false</td><td>Blocks the use of every item while tagged: no right clicks, no eating, no placing, no shooting. For very strict servers.</td></tr>
+</tbody></table>
+
+<h2>Zones &amp; Regions (2)</h2>
+<p>Section <code>zones</code>. Menu: <code>flags_zones</code>.</p>
+<table><thead><tr><th>Key</th><th>Default</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>respect-protected-regions</code></td><td>true</td><td>Blocks the triggering hit when it lands inside a WorldGuard region where PvP is denied.</td></tr>
+<tr><td><code>respect-worldguard-pvp-flag</code></td><td>true</td><td>Reads WorldGuard's own pvp flag on top of the region list above.</td></tr>
+</tbody></table>
+
+<h2>Teams &amp; Friendly Fire (4)</h2>
+<p>Section <code>teams</code>. Menu: <code>flags_teams</code>.</p>
+<table><thead><tr><th>Key</th><th>Default</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>friendly-fire-teams</code></td><td>true</td><td>Blocks PvP damage between players on the same scoreboard team.</td></tr>
+<tr><td><code>friendly-fire-factions</code></td><td>true</td><td>Blocks PvP damage between members of the same Factions faction.</td></tr>
+<tr><td><code>friendly-fire-towny</code></td><td>true</td><td>Blocks PvP damage between residents of the same Towny town.</td></tr>
+<tr><td><code>friendly-fire-same-ip</code></td><td>false</td><td>Blocks PvP damage between players joining from the same IP address, protecting duos on shared connections.</td></tr>
+</tbody></table>
+
+<h2>Combat Logout (5)</h2>
+<p>Section <code>punishment</code>. Menu: <code>flags_punishment</code>.</p>
+<table><thead><tr><th>Key</th><th>Default</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>punish-combat-logout</code></td><td>true</td><td>Runs the combat-logout punishment command when a tagged player disconnects.</td></tr>
+<tr><td><code>drop-inventory-on-logout</code></td><td>false</td><td>Drops the inventory on the ground when a tagged player disconnects.</td></tr>
+<tr><td><code>broadcast-combat-logout</code></td><td>true</td><td>Announces a combat logout to every online player.</td></tr>
+<tr><td><code>drop-armor-on-logout</code></td><td>false</td><td>Scatters the equipped armor on the ground when a tagged player disconnects.</td></tr>
+<tr><td><code>clear-potions-on-logout</code></td><td>false</td><td>Removes every potion effect from a tagged player the moment they disconnect.</td></tr>
+</tbody></table>
+
+<h2>Protection (4)</h2>
+<p>Section <code>protection</code>. Menu: <code>flags_protection</code>.</p>
+<table><thead><tr><th>Key</th><th>Default</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>new-player-protection</code></td><td>true</td><td>Enables temporary PvP immunity for first-time joiners.</td></tr>
+<tr><td><code>break-protection-on-attack</code></td><td>true</td><td>Removes a protected player's immunity the moment they attack someone else.</td></tr>
+<tr><td><code>end-of-combat-invulnerability</code></td><td>true</td><td>Grants a short window of PvP immunity after a tag naturally expires.</td></tr>
+<tr><td><code>invulnerability-broken-on-attack</code></td><td>false</td><td>Lets an invulnerable player attack, instantly ending their own immunity instead of blocking the hit.</td></tr>
+</tbody></table>
+
+<h2>Death &amp; Respawn (7)</h2>
+<p>Section <code>death-respawn</code>. Menu: <code>flags_death_respawn</code>.</p>
+<table><thead><tr><th>Key</th><th>Default</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>keep-inventory-on-pvp-death</code></td><td>false</td><td>Keeps the inventory and experience of a player when they die, no matter the cause. It never applies inside WorldGuard protected regions: there the vanilla rules of the region decide.</td></tr>
+<tr><td><code>auto-respawn</code></td><td>false</td><td>Respawns players automatically instead of showing the death screen.</td></tr>
+<tr><td><code>teleport-spawn-on-death</code></td><td>true</td><td>Sends a player to the world spawn after a PvP death.</td></tr>
+<tr><td><code>teleport-spawn-on-combat-end</code></td><td>false</td><td>Sends a player to the world spawn once their combat tag naturally expires.</td></tr>
+<tr><td><code>drop-head-on-death</code></td><td>false</td><td>Drops the victim's own player head as loot on a PvP death.</td></tr>
+<tr><td><code>lightning-on-death</code></td><td>false</td><td>Strikes a harmless lightning effect at the location of every PvP death.</td></tr>
+<tr><td><code>firework-on-death</code></td><td>false</td><td>Launches a cosmetic firework at the location of every PvP death.</td></tr>
+</tbody></table>
+
+<h2>Sounds &amp; Display (7)</h2>
+<p>Section <code>display</code>. Menu: <code>flags_display</code>.</p>
+<table><thead><tr><th>Key</th><th>Default</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>sound-on-combat-enter</code></td><td>true</td><td>Plays a sound to a player the moment they get tagged.</td></tr>
+<tr><td><code>sound-on-combat-exit</code></td><td>true</td><td>Plays a sound to a player the moment their tag ends.</td></tr>
+<tr><td><code>actionbar-enabled</code></td><td>true</td><td>Shows the combat timer bar above the hotbar.</td></tr>
+<tr><td><code>bossbar-enabled</code></td><td>true</td><td>Shows the combat timer as a boss bar as well as the action bar.</td></tr>
+<tr><td><code>menu-click-sounds</code></td><td>true</td><td>Plays a sound whenever a menu item is clicked.</td></tr>
+<tr><td><code>title-on-combat-enter</code></td><td>false</td><td>Shows a full screen title when a player gets tagged. Text lives in messages.yml under combat-enter-title.</td></tr>
+<tr><td><code>title-on-combat-exit</code></td><td>false</td><td>Shows a full screen title when a tag expires naturally. Text lives in messages.yml under combat-exit-title.</td></tr>
+</tbody></table>
+
+<h2>Anti Abuse (4)</h2>
+<p>Section <code>anti-abuse</code>. Menu: <code>flags_anti_abuse</code>.</p>
+<table><thead><tr><th>Key</th><th>Default</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>loot-protection</code></td><td>true</td><td>Only the killer may pick up the loot dropped by their victim, for a short time.</td></tr>
+<tr><td><code>anti-kill-abuse</code></td><td>true</td><td>Warns a player who kills the same victim too many times in a short period.</td></tr>
+<tr><td><code>same-target-cooldown</code></td><td>true</td><td>Requires a waiting period before a player can get credit for killing the same victim again.</td></tr>
+<tr><td><code>global-target-cooldown</code></td><td>false</td><td>Requires a short waiting period between any two PvP kills by the same player.</td></tr>
+</tbody></table>
+
+<h2>Rewards (1)</h2>
+<p>Section <code>rewards</code>. Menu: <code>flags_rewards</code>.</p>
+<table><thead><tr><th>Key</th><th>Default</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>kill-rewards-enabled</code></td><td>true</td><td>Runs the configured reward commands after a PvP kill.</td></tr>
+</tbody></table>
+
+<h2>System (6)</h2>
+<p>Section <code>system</code>. Menu: <code>flags_system</code>.</p>
+<table><thead><tr><th>Key</th><th>Default</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>drop-command-required</code></td><td>false</td><td>Requires the configured drop command instead of the Q key to drop items.</td></tr>
+<tr><td><code>discord-notifications</code></td><td>true</td><td>Master switch for every Discord webhook notification.</td></tr>
+<tr><td><code>placeholderapi-enabled</code></td><td>true</td><td>Registers the zdct PlaceholderAPI expansion.</td></tr>
+<tr><td><code>kill-effects-enabled</code></td><td>true</td><td>Lets players pick a visual effect that plays when they get a kill.</td></tr>
+<tr><td><code>kill-sounds-enabled</code></td><td>true</td><td>Lets players pick their own kill sound that plays when they get a kill.</td></tr>
+<tr><td><code>op-bypass-all</code></td><td>true</td><td>Server operators ignore every restriction flag and fight without limitations.</td></tr>
+</tbody></table>
+
+<h2>Sitting plugins (GSit and similar)</h2>
+<p>While a player is in combat, <code>block-all-interactions</code> and <code>block-all-mounts</code> also stop him from mounting
+or sitting on anything: stairs, slabs, carpets, other players and the seats that plugins like GSit create. The restriction is
+handled before other plugins see the event, so they cannot sit the player down. A player who is not in combat, or who has the
+bypass, can sit normally.</p>
+
+</main>
+<script src="../js/main.js"></script>
+</body>
+</html>

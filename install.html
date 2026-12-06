@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Installation - zDCombat Wiki</title>
+<meta name="description" content="Requirements, first start and file layout.">
+<link rel="stylesheet" href="../css/style.css">
+<script>const WIKI_VERSION = "1.0.0";</script>
+</head>
+<body>
+<main>
+<h1>Installation</h1>
+
+<h2>Requirements</h2>
+<table>
+<thead><tr><th>What</th><th>Details</th></tr></thead>
+<tbody>
+<tr><td>Server</td><td>Paper, Spigot or a fork, Minecraft 1.16.5 through 1.21.x. The jar carries api-version 1.16 and is compiled against the modern API, so any server in that range loads the same file.</td></tr>
+<tr><td>Java</td><td>8 or newer: the jar is compiled to Java 8 bytecode, so old servers (Java 8/11) and modern ones (Java 17/21) load the same file.</td></tr>
+<tr><td>Optional</td><td>ProtocolLib to remove the sweep particle and sound in modes with <code>sweep: false</code> (the protected zone crystals no longer need it: the plugin has its own packet filter), PlaceholderAPI for the %zdct...% placeholders, WorldGuard for region support and the protected zone wall, Vault and an economy plugin for real-money bounties.</td></tr>
+</tbody></table>
+
+<h2>First start</h2>
+<ol>
+<li>Drop <code>zDCombat-1.0.0.jar</code> into <code>plugins/</code> and start the server.</li>
+<li>The plugin generates <code>plugins/zDCombat/</code> with <code>config.yml</code>,
+<code>flags.yml</code>, <code>blocked_items.yml</code>, <code>messages.yml</code>,
+<code>deathmessages.yml</code>, <code>discord.yml</code> and the <code>menus/</code> folder.</li>
+<li>Edit anything you want and run <code>/zdct reload</code>. Every option is commented
+directly in the files. If a file has a mistake, the console prints the file and the exact line and
+the plugin stays in safe mode until it is fixed; your files are never rewritten.</li>
+</ol>
+
+<h2>File layout</h2>
+<table>
+<thead><tr><th>File</th><th>Purpose</th></tr></thead>
+<tbody>
+<tr><td>config.yml</td><td>Primary configuration: modes, tag, protection, rewards, bounties, knockback, command blocking, sounds and prefixes.</td></tr>
+<tr><td>flags.yml</td><td>The 128 combat flags, grouped by category with a comment on each one.</td></tr>
+<tr><td>blocked_items.yml</td><td>Every item of the game with true (usable) or false (blocked in PvP).</td></tr>
+<tr><td>messages.yml</td><td>Every chat text the plugin sends.</td></tr>
+<tr><td>deathmessages.yml</td><td>Death message templates.</td></tr>
+<tr><td>discord.yml</td><td>Discord webhook endpoints and templates.</td></tr>
+<tr><td>menus/</td><td>One yml per menu: player menu, settings menu, systems, 14 flag menus, tops, bounties, the kill rewards menu and the effect pages.</td></tr>
+</tbody></table>
+
+<div class="callout ok">
+zDCombat keeps its saved progress in <code>plugins/zDCombat/data/</code>: claimed kill rewards, active bounties and
+the kill effect and kill sound choices of every player. Kills and deaths use the vanilla statistics. Combat tags,
+streaks, protections and personal PvP toggles live in memory and reset on restart by design.
+</div>
+
+</main>
+<script src="../js/main.js"></script>
+</body>
+</html>

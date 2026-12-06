@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Permissions - zDCombat Wiki</title>
+<meta name="description" content="Every permission node and its default.">
+<link rel="stylesheet" href="../css/style.css">
+<script>const WIKI_VERSION = "1.0.0";</script>
+</head>
+<body>
+<main>
+<h1>Permissions</h1>
+
+<p>Everything defaults sensibly: player-facing actions are <code>true</code>, staff actions
+are <code>op</code>, and nothing needs a permissions plugin to work.</p>
+
+<div class="callout">
+<strong>Operators do not get bypass permissions.</strong> Being an operator, or having the <code>zdct.*</code> wildcard from
+the default op permissions, never grants any <code>zdct.bypass.*</code> node: they must be given explicitly with a permissions
+plugin. An operator without a bypass is restricted exactly like a normal player (combat tag, commands, interactions,
+blocked items, protected zones). To let operators ignore the restrictions on purpose, enable <code>bypass-op.enabled</code>
+in config.yml.
+</div>
+<h2>Menus</h2>
+<p>Two nodes guard the menus. Each menu file also has its own <code>permission:</code>
+option, so you can restrict a single menu.</p>
+<table>
+<thead><tr><th>Node</th><th>Default</th><th>Grants</th></tr></thead>
+<tbody>
+<tr><td><code>zdct.menu</code></td><td>all</td><td>Player menu, kill rewards, tops and bounties.</td></tr>
+<tr><td><code>zdct.menu.admin</code></td><td>op</td><td>Settings menu, systems, flags and combat mode menus (opened with the commands of their <code>open_commands</code>).</td></tr>
+<tr><td><code>zdct.menu.killeffects</code>, <code>zdct.menu.killsounds</code></td><td>all</td><td>The kill effect and kill sound pickers.</td></tr>
+</tbody></table>
+
+<h2>Player</h2>
+<table>
+<thead><tr><th>Node</th><th>Default</th><th>Grants</th></tr></thead>
+<tbody>
+<tr><td><code>zdct.stats</code></td><td>all</td><td>View stats.</td></tr>
+<tr><td><code>zdct.top</code></td><td>all</td><td>View leaderboards.</td></tr>
+<tr><td><code>zdct.streak.view</code></td><td>all</td><td>View streaks.</td></tr>
+<tr><td><code>zdct.bounty.use</code></td><td>all</td><td>Place and view bounties.</td></tr>
+<tr><td><code>zdct.toggle</code></td><td>all</td><td>Toggle personal PvP.</td></tr>
+<tr><td><code>zdct.protection</code></td><td>all</td><td>Check protection time.</td></tr>
+<tr><td><code>zdct.menu.killeffects</code></td><td>all</td><td>Open the kill effect browser.</td></tr>
+<tr><td><code>zdct.menu.killsounds</code></td><td>all</td><td>Open the kill sound browser.</td></tr>
+<tr><td><code>zdct.drop</code></td><td>all</td><td>Use the drop command when it is required.</td></tr>
+</tbody></table>
+
+<h2>Protection</h2>
+<p>Four independent nodes guard <code>/zdct protection on</code> and
+<code>/zdct protection off</code>. They are independent on purpose: you can give a player
+only <code>off</code>, or only <code>on</code>, and the <code>.others</code> pair only
+affects other players &mdash; without it, a player can only manage their own protection.</p>
+<table>
+<thead><tr><th>Node</th><th>Default</th><th>Grants</th></tr></thead>
+<tbody>
+<tr><td><code>zdct.protection.on</code></td><td>op</td><td>Grant yourself the standard protection duration.</td></tr>
+<tr><td><code>zdct.protection.off</code></td><td>op</td><td>Remove your own protection.</td></tr>
+<tr><td><code>zdct.protection.on.others</code></td><td>op</td><td>Grant the protection to other players.</td></tr>
+<tr><td><code>zdct.protection.off.others</code></td><td>op</td><td>Remove the protection of other players.</td></tr>
+</tbody></table>
+
+<h2>Staff</h2>
+<table>
+<thead><tr><th>Node</th><th>Default</th><th>Grants</th></tr></thead>
+<tbody>
+<tr><td><code>zdct.reload</code></td><td>op</td><td>Reload and re-validate configuration.</td></tr>
+<tr><td><code>zdct.pvp.toggle</code></td><td>op</td><td>Global PvP switch.</td></tr>
+<tr><td><code>zdct.mode</code></td><td>op</td><td>Change combat mode.</td></tr>
+<tr><td><code>zdct.keepinventory</code></td><td>op</td><td>Keep inventory switch.</td></tr>
+<tr><td><code>zdct.bounty.admin</code></td><td>op</td><td>Clear any bounty.</td></tr>
+<tr><td><code>zdct.world.toggle</code></td><td>op</td><td>Per-world PvP.</td></tr>
+<tr><td><code>zdct.info</code></td><td>op</td><td>Server status.</td></tr>
+<tr><td><code>zdct.debug</code></td><td>op</td><td>Player debug output.</td></tr>
+<tr><td><code>zdct.effect.manage</code></td><td>op</td><td>List effects and grant or revoke them.</td></tr>
+<tr><td><code>zdct.give</code></td><td>op</td><td>Give bounties, kills, deaths or streaks.</td></tr>
+</tbody></table>
+
+<h2>Bypasses</h2>
+<table>
+<thead><tr><th>Node</th><th>Default</th><th>Grants</th></tr></thead>
+<tbody>
+<tr><td><code>zdct.bypass.tag</code></td><td>none</td><td>Never receives a combat tag.</td></tr>
+<tr><td><code>zdct.bypass.protection</code></td><td>none</td><td>Ignores new player protection both ways.</td></tr>
+<tr><td><code>zdct.bypass.restrictions</code></td><td>none</td><td>Ignores every restriction while tagged.</td></tr>
+<tr><td><code>zdct.bypass.blockedcommands</code></td><td>none</td><td>Uses blocked commands while tagged.</td></tr>
+<tr><td><code>zdct.bypass.targetcooldown</code></td><td>none</td><td>Ignores kill credit cooldowns.</td></tr>
+<tr><td><code>zdct.bypass.antikillabuse</code></td><td>none</td><td>Never triggers the kill abuse warning.</td></tr>
+<tr><td><code>zdct.bypass-op</code></td><td>none</td><td>With <code>bypass-op.enabled: true</code>, acts like an operator in combat: blocked commands and items, no item cooldowns, no restrictions.</td></tr>
+</tbody></table>
+<p><code>bypass-op.enabled</code> in config.yml (default <code>false</code>) decides how
+operators are treated during combat. With the default <code>false</code>, operators are
+treated exactly like normal players and get no bypasses at all; accordingly, the four
+<code>zdct.bypass.*</code> nodes above default to <code>none</code> instead of
+<code>op</code>. With <code>true</code>, every operator and every player holding
+<code>zdct.bypass-op</code> can do everything while tagged: use blocked commands, use
+blocked items, skip the item cooldowns and ignore every combat restriction.</p>
+
+<h2>Effect permissions</h2>
+<p>Each effect that declares a <code>permission</code> gets its node registered
+automatically with default <code>op</code>. This is why an operator can always use every
+effect while regular players need the node or a <code>/zdct effect give</code> unlock.
+Previously the nodes registered with default <code>false</code>, which locked out even
+operators.</p>
+
+</main>
+<script src="../js/main.js"></script>
+</body>
+</html>
