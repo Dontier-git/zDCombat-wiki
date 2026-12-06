@@ -37,7 +37,7 @@ const PAGES = [
     }
     const a = document.createElement("a");
     a.textContent = entry.label;
-    a.href = inPages ? entry.file + ".html" + entry.file + ".html";
+    a.href = entry.file + ".html";
     if (entry.file === pageFile) a.className = "active";
     nav.appendChild(a);
   }
